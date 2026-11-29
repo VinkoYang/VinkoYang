@@ -11,6 +11,11 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.3.7"
+  date: 2026-11-29
+  changes:
+    - "Every blog post now has a cover image, including the research project write-ups and the open-source text-to-speech post."
+
 - version: "3.3.6"
   date: 2026-11-29
   changes:
