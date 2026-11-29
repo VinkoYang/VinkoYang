@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- Top 100 系列 4 张封面统一重做(AI LLM、HRI & HRC、XR、Robotics):保留粉黄边框 `FA709A→FEE140`,米色底换成渐变底 `84FAB0→8FD3F4`(`blog_cover.pptx` 第 2 页配色)。词云全部用各篇文章里实际的关键词生成(python `wordcloud`,Bahnschrift),中心词组(AI LLM / HRI HRC / XR AR VR MR / ROBOTICS)手动居中，其余关键词填在四周，透明底叠在渐变上。取代原来 Gemini 生成、带乱码词(FACAHY、PARTSHIP 等)的三张。`docs/blog_cover.pptx`(不进 git)末尾的旧 Robotics 页换成这 4 页，现共 39 页。
+
 ---
 
 ## 历史版本
