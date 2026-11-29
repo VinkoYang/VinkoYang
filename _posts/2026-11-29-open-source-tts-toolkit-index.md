@@ -3,6 +3,7 @@ layout: post
 title: "Open-Source Text-to-Speech: A Practical Index of Ten Toolkits"
 date: 2026-11-29
 categories: ["Research & Scholarship"]
+cover: "blog/open-source-tts-toolkit-index.webp"
 tags: ["text-to-speech", "TTS", "voice-cloning", "open-source", "tools"]
 ---
 

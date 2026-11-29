@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- TTS 索引 blog 加封面 `images/blog/open-source-tts-toolkit-index.webp`(1600×900)。按 `docs/blog_cover.pptx` 设备页的做法：全幅渐变底 `FBFCDB→FFAFBD`(第 7 页边框配色)+ 指南/资源类青紫边框 `5EE7DF→B490CA` + Century Gothic 文字 "OPEN-SOURCE / TTS / TEN TOOLKITS · LICENSES CHECKED"。在 pptx 副本里生成、用 PowerPoint 导出，原 `blog_cover.pptx` 未改动。
+
 ---
 
 ## 历史版本
