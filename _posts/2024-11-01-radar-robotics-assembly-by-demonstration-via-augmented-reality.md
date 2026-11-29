@@ -3,6 +3,7 @@ layout: research_post
 title: "RADAR: Robotics Assembly by Demonstration via Augmented Reality"
 date: 2024-11-01
 categories: ["Research Projects"]
+cover: "blog/radar-robotics-assembly-by-demonstration-via-augmented-reality.webp"
 tags: ["human-robot-collaboration", "augmented-reality", "robotic-assembly", "learning-from-demonstration", "task-planning"]
 project_id: radar-robotics-assembly-by-demonstration-via-augmented-reality
 ---

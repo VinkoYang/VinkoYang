@@ -3,6 +3,7 @@ layout: research_post
 title: "Visualization error analysis for augmented reality stereo VST system"
 date: 2021-11-01
 categories: ["Research Projects"]
+cover: "blog/visualization-error-analysis-for-augmented-reality-stereo-vst-system.webp"
 tags: ["augmented-reality"]
 project_id: visualization-error-analysis-for-augmented-reality-stereo-vst-system
 ---

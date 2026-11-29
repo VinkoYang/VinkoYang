@@ -3,6 +3,7 @@ layout: research_post
 title: "Kyozo Link: Local Language Model Robot Control Improved by a Coding Agent"
 date: 2026-11-24
 categories: ["Research Projects"]
+cover: "blog/kyozo-link-local-language-model-robot-control-improved-by-a-coding-agent.webp"
 tags: ["large-language-models", "coding-agents", "robot-control", "tool-use", "local-deployment"]
 project_id: kyozo-link-local-language-model-robot-control-improved-by-a-coding-agent
 ---

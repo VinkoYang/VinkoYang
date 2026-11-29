@@ -3,6 +3,7 @@ layout: research_post
 title: "Seeing Isn't Believing: The Vertical-Horizontal Illusion Across Screens and XR Headsets"
 date: 2026-03-01
 categories: ["Research Projects"]
+cover: "blog/seeing-isn-t-believing-the-vertical-horizontal-illusion-across-screens-and-xr-headsets.webp"
 tags: ["mixed-reality", "head-mounted-displays", "human-computer-interaction", "spatial-perception"]
 project_id: seeing-isn-t-believing-the-vertical-horizontal-illusion-across-screens-and-xr-headsets
 ---

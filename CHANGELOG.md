@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- 补齐所有已发布文章的封面(12 张,`images/blog/<slug>.webp`,1600×900,共 1.3 MB)。**11 篇 Research Projects**:新定 Research Projects 边框 `7C64D5→4CC3FF`(`blog_cover.pptx` 第 20 页，之前没用过)+ 底色 `96FBC4→F9F586`(第 6 页配色)+ 各篇正文里一张实物/场景图 + Century Gothic 短标题和 "RESEARCH PROJECT · 年份"。宽图(长宽比 > 2)文字在上、图在下，其余文字在左、图在右。research_post 版式不在正文显示 cover,只用于 Blog 列表卡片和 og:image。**Top 100 Robotics**:沿用 Top 100 系列粉黄边框 `FA709A→FEE140` + 米色底，词云用文章里实际的关键词生成(python `wordcloud`,Bahnschrift 字体),不像系列另外三张那样由 Gemini 生成、带乱码词。全部在 pptx 副本里排版、PowerPoint 导出,`docs/blog_cover.pptx` 未改动。未发布(`published: false`)的 13 篇没做。
+
 - TTS 索引 blog 加封面 `images/blog/open-source-tts-toolkit-index.webp`(1600×900)。按 `docs/blog_cover.pptx` 设备页的做法：全幅渐变底 `4CC3FF→FFAFBD`(第 19 页边框配色;起初用的 `FBFCDB→FFAFBD` 和设备页底色重复，已换掉)+ 指南/资源类青紫边框 `5EE7DF→B490CA` + Century Gothic 文字 "OPEN-SOURCE / TTS / TEN TOOLKITS · LICENSES CHECKED"。在 pptx 副本里生成、用 PowerPoint 导出，原 `blog_cover.pptx` 未改动。
 
 ---

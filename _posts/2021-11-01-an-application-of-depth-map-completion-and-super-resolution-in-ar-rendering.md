@@ -3,6 +3,7 @@ layout: research_post
 title: "An application of depth map completion and super-resolution in AR rendering"
 date: 2021-11-01
 categories: ["Research Projects"]
+cover: "blog/an-application-of-depth-map-completion-and-super-resolution-in-ar-rendering.webp"
 tags: ["augmented-reality"]
 project_id: an-application-of-depth-map-completion-and-super-resolution-in-ar-rendering
 ---

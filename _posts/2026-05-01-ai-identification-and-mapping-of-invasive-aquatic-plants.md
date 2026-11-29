@@ -3,6 +3,7 @@ layout: research_post
 title: "AI Identification and Mapping of Invasive Aquatic Plants"
 date: 2026-05-01
 categories: ["Research Projects"]
+cover: "blog/ai-identification-and-mapping-of-invasive-aquatic-plants.webp"
 tags: ["computer-vision", "machine-learning", "environmental-monitoring", "remote-sensing", "ai-assisted-learning"]
 project_id: ai-identification-and-mapping-of-invasive-aquatic-plants
 ---
