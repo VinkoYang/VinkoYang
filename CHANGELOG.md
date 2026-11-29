@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- 新 blog `_posts/2026-11-29-open-source-tts-toolkit-index.md`(Research & Scholarship):10 个开源 TTS 的索引，清单来自 @aronhouyu 2026-11-27 的 X 帖子(文中注明出处)。许可证和仓库地址 2026-11-29 逐个用 `gh api` 对过 GitHub,纠正/补充了原帖没写或写错的:IndexTTS 是 bilibili Model Use License,Fish Speech 是 Fish Audio Community License(年收入 < USD 500k 才可商用),F5-TTS 权重 CC-BY-NC,ChatTTS 代码 AGPL + 权重 CC BY-NC;CosyVoice 已迁到 QwenAudio,GPT-SoVITS 主仓库是 bilibili/GPT-SoVITS。语种数、延迟等能力数字标明是项目方自述，未实测。
+
 ---
 
 ## 历史版本
