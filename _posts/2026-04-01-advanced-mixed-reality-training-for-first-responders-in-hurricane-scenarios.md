@@ -3,6 +3,7 @@ layout: research_post
 title: "Advanced Mixed Reality Training for First Responders in Hurricane Scenarios"
 date: 2026-04-01
 categories: ["Research Projects"]
+cover: "blog/advanced-mixed-reality-training-for-first-responders-in-hurricane-scenarios.webp"
 tags: ["mixed-reality", "first-responders", "hurricane-scenarios", "training-simulation"]
 project_id: advanced-mixed-reality-training-for-first-responders-in-hurricane-scenarios
 ---

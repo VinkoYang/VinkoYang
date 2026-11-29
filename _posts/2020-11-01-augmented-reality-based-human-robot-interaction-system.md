@@ -3,6 +3,7 @@ layout: research_post
 title: "Augmented reality-based human-robot interaction system"
 date: 2020-11-01
 categories: ["Research Projects"]
+cover: "blog/augmented-reality-based-human-robot-interaction-system.webp"
 tags: ["human-robot-interaction", "augmented-reality", "robot-programming"]
 project_id: augmented-reality-based-human-robot-interaction-system
 ---

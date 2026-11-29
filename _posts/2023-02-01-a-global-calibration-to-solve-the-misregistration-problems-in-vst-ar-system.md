@@ -3,6 +3,7 @@ layout: research_post
 title: "A global calibration to solve the misregistration problems in VST AR system"
 date: 2023-02-01
 categories: ["Research Projects"]
+cover: "blog/a-global-calibration-to-solve-the-misregistration-problems-in-vst-ar-system.webp"
 tags: ["augmented-reality", "calibration", "errors", "robots"]
 project_id: a-global-calibration-to-solve-the-misregistration-problems-in-vst-ar-system
 ---

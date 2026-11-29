@@ -3,6 +3,7 @@ layout: research_post
 title: "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics"
 date: 2025-07-01
 categories: ["Research Projects"]
+cover: "blog/exploring-the-adversarial-vulnerabilities-of-vision-language-action-models-in-robotics.webp"
 tags: ["vision-language-action-vla", "robotics", "adversarial-attacks", "robustness-evaluation", "robot-trajectory-manipulation", "embodied-ai"]
 project_id: exploring-the-adversarial-vulnerabilities-of-vision-language-action-models-in-robotics
 ---
