@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.3.5**（`source` 分支，已发布，2026-11-25）。
+**当前版本：v3.3.6**（`source` 分支，已发布，2026-11-29）。
 
 ## 两份日志，别混
 
@@ -38,13 +38,15 @@ git push origin source --tags
 
 ## [待发布]
 
-- 新 blog `_posts/2026-11-29-open-source-tts-toolkit-index.md`(Research & Scholarship):10 个开源 TTS 的索引，清单来自 @aronhouyu 2026-11-27 的 X 帖子(文中注明出处)。许可证和仓库地址 2026-11-29 逐个用 `gh api` 对过 GitHub,纠正/补充了原帖没写或写错的:IndexTTS 是 bilibili Model Use License,Fish Speech 是 Fish Audio Community License(年收入 < USD 500k 才可商用),F5-TTS 权重 CC-BY-NC,ChatTTS 代码 AGPL + 权重 CC BY-NC;CosyVoice 已迁到 QwenAudio,GPT-SoVITS 主仓库是 bilibili/GPT-SoVITS。语种数、延迟等能力数字标明是项目方自述，未实测。
-
 ---
 
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.3.6] - 2026-11-29
+
+**开源 TTS 索引 blog 上线。** 10 个开源 TTS 项目，清单改编自 @aronhouyu 2026-11-27 的 X 帖子并注明出处。仓库地址和许可证 2026-11-29 逐个对过 GitHub,补正了原帖漏写的 IndexTTS、Fish Speech、F5-TTS 权重、ChatTTS 的许可限制，以及 CosyVoice、GPT-SoVITS 的仓库迁移。能力数字注明是项目方自述，未实测。
 
 ### [3.3.5] - 2026-11-25
 
