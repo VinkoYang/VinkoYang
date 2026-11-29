@@ -11,6 +11,11 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.3.6"
+  date: 2026-11-29
+  changes:
+    - "New blog post: a practical index of ten open-source text-to-speech toolkits, with each project's license checked against its repository."
+
 - version: "3.3.5"
   date: 2026-11-25
   changes:
