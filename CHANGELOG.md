@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.3.7**（`source` 分支，已发布，2026-11-29）。
+**当前版本：v3.3.8**（`source` 分支，已发布，2026-11-29）。
 
 ## 两份日志，别混
 
@@ -38,13 +38,15 @@ git push origin source --tags
 
 ## [待发布]
 
-- Top 100 系列 4 张封面统一重做(AI LLM、HRI & HRC、XR、Robotics):保留粉黄边框 `FA709A→FEE140`,米色底换成渐变底 `84FAB0→8FD3F4`(`blog_cover.pptx` 第 2 页配色)。词云全部用各篇文章里实际的关键词生成(python `wordcloud`,Bahnschrift),中心词组(AI LLM / HRI HRC / XR AR VR MR / ROBOTICS)手动居中，其余关键词填在四周，透明底叠在渐变上。取代原来 Gemini 生成、带乱码词(FACAHY、PARTSHIP 等)的三张。`docs/blog_cover.pptx`(不进 git)末尾的旧 Robotics 页换成这 4 页，现共 39 页。
-
 ---
 
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.3.8] - 2026-11-29
+
+**Top 100 系列封面重做。** 4 张(AI LLM、HRI & HRC、XR、Robotics)统一为粉黄边框 `FA709A→FEE140` + 薄荷→天蓝底 `84FAB0→8FD3F4`,词云改用各篇文章实际关键词生成，中心词组手动居中，取代原 Gemini 版里带乱码词的封面。`docs/blog_cover.pptx`(不进 git)末尾旧 Robotics 页换成这 4 页，共 39 页。
 
 ### [3.3.7] - 2026-11-29
 
