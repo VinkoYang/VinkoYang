@@ -11,6 +11,11 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.3.8"
+  date: 2026-11-29
+  changes:
+    - "The four Top 100 keyword posts have new cover images built from each post's own keyword list."
+
 - version: "3.3.7"
   date: 2026-11-29
   changes:
