@@ -11,6 +11,11 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.3.9"
+  date: 2026-11-30
+  changes:
+    - "The GitHub repository page for this site now introduces Wenhao Yang and the XRAI Lab instead of showing the template's own README."
+
 - version: "3.3.8"
   date: 2026-11-29
   changes:
