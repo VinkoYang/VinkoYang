@@ -37,6 +37,7 @@ git push origin source --tags
 ---
 
 ## [待发布]
+- **GitHub 主页 README 换成个人简介。** 仓库名与用户名同为 `VinkoYang`，GitHub 把根目录 README 当作个人主页展示，之前显示的是上游模板宣传文案。原 README 移到 `docs/template-README.md`(相对链接改成 `../` 前缀，顶部加来源说明);新 `README.md` 写身份、XRAI Lab、研究方向、学术链接、精选仓库、招生入口，末尾致谢模板作者(MIT)。`README.md` 与 `docs` 都在 `_config.yml` exclude 里，站点构建不受影响。
 
 ---
 
