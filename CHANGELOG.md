@@ -37,6 +37,9 @@ git push origin source --tags
 ---
 
 ## [待发布]
+- **新研究项目 Crime Scene MR。** `research.yml` 末尾加条目(PI 一作，focus [2],2026-11 起，end_date 2027-05 估计),视频 `https://youtu.be/MKlYjTE5Nm4`(2026-12)。缩略图 `images/research/2026_CrimeSceneMR.jpg`(S1 变体 A 截图，1600×900)。
+- **research.yml 新增可选字段 `collaborators`。** 外单位合作者(这条是 Dr. Cheng-Hsien Lin, Criminal Justice),和 mentors 区分。`_pages/research.md` 与 `_layouts/research_post.html` 用 `research_people.html` 渲染，图标 `fa-solid fa-handshake`;research.yml 头部注释补字段说明。
+- **博客 `2026-12-01-crime-scene-mr-...`(Research Projects)。** 9 张 Unity 编辑器截图(模拟房间，非真机 passthrough)转 1920×1080 jpg 放 `images/research/crime-scene-mr/`,原 PNG 不进库。事实来自项目 README、SCENARIO_ROADMAP、S1 脚本、视频旁白和 CrimeSceneMR 仓库 `PROGRESS.md`;writing-dna dna_check CLEAN。封面 `images/blog/crime-scene-mr-mixed-reality-training-for-crime-scene-documentation.webp`:紫蓝边框 `7C64D5→4CC3FF` + `96FBC4→F9F586` 底，套 Kyozo Link 页版式，在 pptx 副本上做，未改 `docs/blog_cover.pptx`。
 
 ---
 
