@@ -19,6 +19,7 @@
 #   keywords    — list of tags shown on the Research page and used by the Keyword filter
 #   authors     — list of {name, url} (name must match people.yml for auto-linking)
 #   mentors     — list of {name, url} (same auto-linking rules as authors)
+#   collaborators — list of {name, url}, partners from other units (same auto-linking rules)
 #   links:
 #     paper     — filename in /files/papers/ (e.g. "yang2024can.pdf"), OR a full external URL
 #     webpage   — full external URL
@@ -627,4 +628,29 @@
     paper: ""
     webpage: ""
     video: []
+    bib: ""
+
+- title: "Crime Scene MR: Mixed-Reality Training for Crime Scene Documentation"
+  image: "research/2026_CrimeSceneMR.jpg"
+  focus: [2]
+  start_date: "2026-11"
+  end_date: "2027-05"   # 估计,进行中
+  authors:
+    - name: "Wenhao Yang"
+  collaborators:
+    - name: "Cheng-Hsien Lin"
+  keywords:
+    - Mixed Reality
+    - Crime Scene Investigation
+    - Forensic Documentation
+    - Criminal Justice Education
+    - Training Simulation
+  abstract: >
+    Students in a criminal investigation course cannot practice crime scene documentation on real scenes, and a staged scene in a classroom has to be reset for every student. With Dr. Cheng-Hsien Lin (Criminal Justice), we are developing Crime Scene MR, a mixed reality (MR) training application for the Meta Quest 3S. The trainee walks through a real room seen through passthrough, and virtual evidence is placed on its floor, table, and walls. Six tools support the documentation routine: the trainee flags an item, places a numbered marker and a photo scale, takes overview, mid-range, and close-up photographs, and then chooses a container and confirms the chain of custody. Not every object is evidence, and flagging a distractor counts against the trainee. Each session logs events, head pose, and photos. Dr. Lin wrote a 41-item checklist, and the session report judges the items that apply to each scene from this log instead of from the trainee's own ticks. Version 1 includes a tutorial scene and two variants of a residential burglary, one with a real break-in and one that is staged.
+  links:
+    paper: ""
+    webpage: ""
+    video:
+      - url: "https://youtu.be/MKlYjTE5Nm4"
+        date: "2026-12"
     bib: ""

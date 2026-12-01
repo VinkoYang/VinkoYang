@@ -85,10 +85,11 @@ description: "Research projects by Wenhao Yang and the XRAI Lab at Lamar Univers
 <p class="research-row-meta">{% if item.start_date %}<span>{{ item.start_date | append: "-01" | date: "%b %Y" }} &ndash; {% if item.end_date %}{{ item.end_date | append: "-01" | date: "%b %Y" }}{% else %}Present{% endif %}</span>{% endif %}{% if focus_names != "" %}<span class="research-row-focus">{% if item.start_date %}<span class="bc-dot" aria-hidden="true">&middot;</span>{% endif %}{{ focus_names }}</span>{% endif %}</p>
 {% endif %}
 <h3 class="research-row-title">{% if project_post %}<a href="{{ site.url }}{{ site.baseurl }}{{ project_post.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
-{% if item.authors or item.mentors %}
+{% if item.authors or item.mentors or item.collaborators %}
 <div class="research-meta research-row-people">
 {% include research_people.html people=item.authors icon="fa-solid fa-user" %}
 {% include research_people.html people=item.mentors icon="fa-solid fa-graduation-cap" %}
+{% include research_people.html people=item.collaborators icon="fa-solid fa-handshake" %}
 </div>
 {% endif %}
 <div class="research-row-desc" data-clamp>

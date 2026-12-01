@@ -34,7 +34,7 @@ renders its title and body.
     </p>
 
     {% if project %}
-    <div class="research-meta">{% include research_people.html people=project.authors icon="fa-solid fa-user" %}{% include research_people.html people=project.mentors icon="fa-solid fa-graduation-cap" %}{% if project.start_date %}<span><i class="fa-regular fa-calendar"></i> {{ project.start_date }}{% if project.end_date %} &ndash; {{ project.end_date }}{% else %} &ndash; Present{% endif %}</span>{% endif %}</div>
+    <div class="research-meta">{% include research_people.html people=project.authors icon="fa-solid fa-user" %}{% include research_people.html people=project.mentors icon="fa-solid fa-graduation-cap" %}{% include research_people.html people=project.collaborators icon="fa-solid fa-handshake" %}{% if project.start_date %}<span><i class="fa-regular fa-calendar"></i> {{ project.start_date }}{% if project.end_date %} &ndash; {{ project.end_date }}{% else %} &ndash; Present{% endif %}</span>{% endif %}</div>
 
     {% if project.keywords %}
     <div class="research-card-h-keywords">{% for kw in project.keywords %}<span class="research-kw">{{ kw }}</span>{% endfor %}</div>
