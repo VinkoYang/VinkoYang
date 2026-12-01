@@ -11,6 +11,12 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.3.10"
+  date: 2026-12-01
+  changes:
+    - "New research project: Crime Scene MR, a mixed reality application for crime scene documentation training, built with Dr. Cheng-Hsien Lin (Criminal Justice). The project page has a walkthrough video and a writeup."
+    - "Research projects can now list collaborators from other departments."
+
 - version: "3.3.9"
   date: 2026-11-30
   changes:
