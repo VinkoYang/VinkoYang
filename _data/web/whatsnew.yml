@@ -11,6 +11,15 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.4.0"
+  date: 2026-12-03
+  changes:
+    - "New lab news: Paniz Bioucki and Rezwanul Ashraf Ruddro presented posters at the O.U.R. 2026 Fall Conference, and Rezwanul's poster won Third Place in the Graduate STEM category."
+    - "New research project: Voice-Driven AI Tutors in a Virtual Robotics Workshop, with the award-winning poster."
+    - "New lab news: a letter to the Fall 2026 students of Collaborative Robot Operations and Programming (INEN 5301) and Advanced Robotics (INEN 6301)."
+    - "The Teaching page lists the Spring 2027 courses: a new special topics course in robotics, and AR/VR in Manufacturing."
+    - "Image captions in blog posts and lab news are now italic and centered."
+
 - version: "3.3.10"
   date: 2026-12-01
   changes:

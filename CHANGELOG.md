@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.3.10**（`source` 分支，已发布，2026-12-01）。
+**当前版本：v3.4.0**（`source` 分支，已发布，2026-12-03）。
 
 ## 两份日志，别混
 
@@ -43,6 +43,10 @@ git push origin source --tags
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.4.0] - 2026-12-03
+
+**O.U.R. 秋季会议与结课。** 新增三篇 lab news：11-13 两张会议海报（Paniz、Rezwanul），12-02 Rezwanul 海报获 Graduate STEM 第三名（海报以图片嵌入，不再附 PDF），以及 INEN 5301/6301 Fall 2026 结课信（本人口吻，含学生细节，不写成绩）。各配首页 news。research.yml 新增 Voice-Driven AI Tutors 项目，Poster 链到获奖文海报图。teaching.yml 加 Spring 2027：新课 ST: Robotics（INEN 5301-04），AR/VR in Manufacturing 加学期。lab news 布局支持 `cover_caption`，图片 caption 全站改为斜体居中。`.gitignore` 加 `_inbox/`。
 
 ### [3.3.10] - 2026-12-01
 

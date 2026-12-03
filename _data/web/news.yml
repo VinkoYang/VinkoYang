@@ -1,6 +1,15 @@
 # News items shown on the home page sidebar.
 # The 5 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
+- date: December 2, 2026
+  headline: "<b>INEN 5301: Collaborative Robot Operations and Programming</b> and <b>INEN 6301: Advanced Robotics</b> finished the Fall 2026 semester with a final UR10e lab session. <a href='/lab/news/cobot-courses-fall-2026-wrap-up/'>Read my letter to the class</a>."
+
+- date: December 2, 2026
+  headline: "<b>Rezwanul Ashraf Ruddro</b> won <b>Third Place</b> for poster presentation in the Graduate STEM category at the <b>Thirteenth Annual O.U.R. Fall Conference</b>, for his poster on voice-driven AI tutors in a virtual robotics workshop. <a href='/lab/news/our-fall-conference-2026-poster-award/'>Read more</a>."
+
+- date: November 13, 2026
+  headline: "<b>Paniz Bioucki</b> and <b>Rezwanul Ashraf Ruddro</b> presented posters at the <b>O.U.R. 2026 Fall Conference</b>: a proposed review of how VR first responder studies measure situation awareness and workload, and a voice-driven AI tutor for a virtual robotics workshop — <a href='/lab/news/our-fall-conference-2026-posters/'>read about both posters</a>."
+
 - date: November 13, 2026
   headline: "Submitted <b>‘Spatially Registered Beam Analysis in Mixed Reality: A Standalone Headset Tool and a Laboratory Gantry Crane Case Study’</b> to <b>NAMRC 55</b>, with Mohammed Abdullah Al Akib, Acyut Kaneria, and Sushil Doranga. The tool is open source — <a href='/projects/#ar-beam-learning-module'>see the project</a> or <a href='https://github.com/VinkoYang/AR-Beam-Stress-Analysis' target='_blank'>browse the code on GitHub</a>."
 

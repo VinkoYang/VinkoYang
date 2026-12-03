@@ -18,6 +18,18 @@
 #     date: "2026-09"          # YYYY-MM，用于 /videos/ 排序（取最新一条视频的时间）
 
 
+- code: "INEN 5301-04"
+  name: "ST: Robotics"
+  semesters:
+    - "Spring 2027"
+  description: >
+    A special topics course in robotics, offered in Spring 2027 as an in-person
+    graduate section (INEN 5301-04) and an online undergraduate section
+    (INEN 4399-47F).
+  syllabus: ""
+  textbooks: []
+  projects: []
+
 - code: "INEN 5301-02"
   name: "ST: Collab Robot Ops Pro"
   semesters:
@@ -65,7 +77,8 @@
   name: "ST: AR/VR in Manufacturing"
   semesters:
     - "Spring 2025" 
-    - "Spring 2026" 
+    - "Spring 2026"
+    - "Spring 2027 (INEN 6301-04)"
   description: >
     Explores the application of Augmented Reality and Virtual Reality technologies
     in modern manufacturing systems. Topics include AR/VR hardware platforms,

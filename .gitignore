@@ -18,3 +18,6 @@ docs/*.pptx
 # CV is generated from _data/profile/*.yml + assets/ref.bib at build time
 cv/cv.generated.html
 files/cv.pdf
+
+# Drop zone for raw material (photos, posters); Claude renames and files it, then deletes the originals
+_inbox/
