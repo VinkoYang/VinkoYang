@@ -2,6 +2,9 @@
 # The 5 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
 - date: December 2, 2026
+  headline: "<b>INEN 5301: Collaborative Robot Operations and Programming</b> and <b>INEN 6301: Advanced Robotics</b> finished the Fall 2026 semester with a final UR10e lab session. <a href='/lab/news/cobot-courses-fall-2026-wrap-up/'>Read the wrap-up</a>."
+
+- date: December 2, 2026
   headline: "<b>Rezwanul Ashraf Ruddro</b> won <b>Third Place</b> for poster presentation in the Graduate STEM category at the <b>Thirteenth Annual O.U.R. Fall Conference</b>, for his poster on voice-driven AI tutors in a virtual robotics workshop. <a href='/lab/news/our-fall-conference-2026-poster-award/'>Read more</a>."
 
 - date: November 13, 2026

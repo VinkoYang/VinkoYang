@@ -630,6 +630,30 @@
     video: []
     bib: ""
 
+- title: "Voice-Driven AI Tutors in a Virtual Robotics Workshop"
+  image: "research/2026_VoiceTutorWorkshop.jpg"
+  focus: [2, 5]
+  start_date: "2026-09"
+  end_date: "2026-12"
+  authors:
+    - name: "Rezwanul Ashraf Ruddro"
+  mentors:
+    - name: "Wenhao Yang"
+  keywords:
+    - Virtual Reality
+    - Pedagogical Agents
+    - Local Language Models
+    - Robotics Education
+    - Speech Interface
+  abstract: >
+    Industrial robots are costly, and one wrong move can damage the robot or hurt a student, so hands-on time in a robotics laboratory course is limited. One instructor also serves many students and cannot answer every question at the bench. VR trainers usually follow fixed scripts, while language model tutors can answer questions but cannot see or show the machine. In this project, we developed a virtual robotics workshop with a spoken AI tutor at each of four stations (UR10e, UR3e, PLC trainer, and milling machine). The student holds a controller button and asks a question by voice. Whisper transcribes the speech, and a local Llama model answers from the station's notes and part list. The tutor then reads the answer aloud and highlights and moves the part it names, such as the gripper or the elbow. The whole pipeline runs offline on one workstation, and every turn is logged. For hands-on practice, the student moves the UR10e into a pose ready to pick up a part, one step at a time, with three levels of hints and an inverse kinematics (IK) autopilot that first shows the full pick-and-place. In three live voice test sessions run by the developer, the median time from request to reply was 0.5 s with Llama 3.2 3B (13 replies) and 0.9 s with Llama 3 8B (5 replies). This time covers only the language model step, and answer correctness has not been rated by humans yet. The poster on this work won Third Place for Poster Presentation in the Graduate STEM category at the 13th Annual O.U.R. Fall Conference at Lamar University. Next, we plan a pilot study with engineering students, and we will have instructors rate the tutor's answers.
+  links:
+    paper: ""
+    webpage: ""
+    video: []
+    poster: "images/lab/news/2026-12-02-our-poster-award/poster.jpg"
+    bib: ""
+
 - title: "Crime Scene MR: Mixed-Reality Training for Crime Scene Documentation"
   image: "research/2026_CrimeSceneMR.jpg"
   focus: [2]
