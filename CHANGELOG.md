@@ -44,6 +44,10 @@ git push origin source --tags
 - content: `_data/web/research.yml` 新增项目 "Voice-Driven AI Tutors in a Virtual Robotics Workshop"（Rezwanul，2026-09 → 2026-12，focus [2, 5]），配图 `images/research/2026_VoiceTutorWorkshop.jpg`（海报 UR10e 站截图，1600×900），Poster 链到获奖文里的 `poster.jpg`；摘要写明延迟只量了语言模型一步、答案正确性未经人工评分。
 - content: `_data/profile/teaching.yml` 加 Spring 2027 课表：新增 "ST: Robotics"（code `INEN 5301-04`，放列表最上面，简介注明同时开线上本科段 INEN 4399-47F，课程内容待补）；"ST: AR/VR in Manufacturing" 加学期 "Spring 2027 (INEN 6301-04)"，code 保持 `INEN 5301-01` 不动，CV 里 `#inen-5301-01` 锚点不断。ENGR 6320（Dissertation）不上 teaching 页。
 - content: 新增 lab news `_lab_news/cobot-courses-fall-2026-wrap-up.md`（INEN 5301 + INEN 6301 Fall 2026 结课总结，2026-12-02 最后一次 lab session），两张照片缩到长边 1600 放在 `images/lab/news/2026-12-02-cobot-fall-2026-wrap-up/`，封面用最后一节课合影；正文链回本学期三篇 lab 比赛文，引用结课寄语并链 LinkedIn 帖；`_data/web/news.yml` 加一条首页 news。
+- content: `cobot-courses-fall-2026-wrap-up.md` 改写成以本人口吻写给学生的一封信（标题 "A Letter to My Fall 2026 Robotics Students"），素材来自结课邮件和 LinkedIn 帖；两张图加 caption（封面 11-18 感恩节前最后一节课，正文图 12-02 Lucas 155 最后一次 lab session 与 UR10e 合影）；首页 news 链接文字改为 "Read my letter to the class"。
+- feat: `_layouts/lab_news.html` 支持 front matter `cover_caption`（封面下方 figcaption），`_sass/components/_lab-news.scss` 给 `.labnews-cover figcaption` 加样式（同 gallery caption）。
+- style: 图片 caption 改为斜体居中（`.labnews-cover figcaption`、`.labnews-gallery-item figcaption`），lab news 和 blog 正文里的图都生效；视频 caption 不变。
+- content: 结课信加三段学生细节（课堂、坚持、互助），并感谢自愿参加 seminar 和 user study 的学生；不写具体成绩。
 
 - content: 新增 lab news `_lab_news/our-fall-conference-2026-posters.md`（2026-11-13 O.U.R. Fall Conference，Paniz Bioucki 与 Rezwanul Ashraf Ruddro 的海报），三张照片缩到长边 1600 放在 `images/lab/news/2026-11-13-our-fall-conference/`，封面用两人合影；`_data/web/news.yml` 加一条首页 news 链到该文。
 

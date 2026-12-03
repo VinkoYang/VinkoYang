@@ -214,6 +214,15 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
   }
+
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+  }
 }
 
 .labnews-gallery {
@@ -274,6 +283,8 @@
     font-size: 0.85rem;
     line-height: 1.5;
     color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
   }
 }
 
