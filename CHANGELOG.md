@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- content: 新增 lab news `_lab_news/our-fall-conference-2026-posters.md`（2026-11-13 O.U.R. Fall Conference，Paniz Bioucki 与 Rezwanul Ashraf Ruddro 的海报），三张照片缩到长边 1600 放在 `images/lab/news/2026-11-13-our-fall-conference/`，封面用两人合影；`_data/web/news.yml` 加一条首页 news 链到该文。
+
 ---
 
 ## 历史版本
