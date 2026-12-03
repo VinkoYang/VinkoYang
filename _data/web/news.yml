@@ -1,6 +1,9 @@
 # News items shown on the home page sidebar.
 # The 5 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
+- date: December 2, 2026
+  headline: "<b>Rezwanul Ashraf Ruddro</b> won <b>Third Place</b> for poster presentation in the Graduate STEM category at the <b>Thirteenth Annual O.U.R. Fall Conference</b>, for his poster on voice-driven AI tutors in a virtual robotics workshop. <a href='/lab/news/our-fall-conference-2026-poster-award/'>Read more</a>."
+
 - date: November 13, 2026
   headline: "<b>Paniz Bioucki</b> and <b>Rezwanul Ashraf Ruddro</b> presented posters at the <b>O.U.R. 2026 Fall Conference</b>: a proposed review of how VR first responder studies measure situation awareness and workload, and a voice-driven AI tutor for a virtual robotics workshop — <a href='/lab/news/our-fall-conference-2026-posters/'>read about both posters</a>."
 

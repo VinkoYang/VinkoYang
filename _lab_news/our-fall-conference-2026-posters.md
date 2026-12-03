@@ -59,4 +59,9 @@ next step is a pilot study with engineering students.
 
 ![Rezwanul Ashraf Ruddro in front of his poster on voice-driven AI tutors in a virtual robotics workshop](/images/lab/news/2026-11-13-our-fall-conference/ruddro-poster.jpg)
 
+**Update (December 2, 2026):** This poster won Third Place for Poster
+Presentation in the Graduate STEM category. See
+[the award post](/lab/news/our-fall-conference-2026-poster-award/), or read the
+[full poster](/files/posters/2026_Learning_by_Doing_Poster.pdf).
+
 Congratulations to both of them.

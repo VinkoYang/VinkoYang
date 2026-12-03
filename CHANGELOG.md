@@ -38,6 +38,9 @@ git push origin source --tags
 
 ## [待发布]
 
+- content: 新增 lab news `_lab_news/our-fall-conference-2026-poster-award.md`（2026-12-02 颁奖，Rezwanul Ashraf Ruddro 海报获 O.U.R. Fall Conference Graduate STEM 第三名），照片缩到长边 1600 放在 `images/lab/news/2026-12-02-our-poster-award/`，封面用领奖合影；海报 PDF 放 `files/posters/2026_Learning_by_Doing_Poster.pdf`；11-13 海报文在 Rezwanul 一节加 Update 链到获奖文和海报 PDF；`_data/web/news.yml` 加一条首页 news。
+- chore: `.gitignore` 加 `_inbox/`（素材投放区，整理后原件删除）。
+
 - content: 新增 lab news `_lab_news/our-fall-conference-2026-posters.md`（2026-11-13 O.U.R. Fall Conference，Paniz Bioucki 与 Rezwanul Ashraf Ruddro 的海报），三张照片缩到长边 1600 放在 `images/lab/news/2026-11-13-our-fall-conference/`，封面用两人合影；`_data/web/news.yml` 加一条首页 news 链到该文。
 
 ---
