@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.3.10**（`source` 分支，已发布，2026-12-01）。
+**当前版本：v3.4.0**（`source` 分支，已发布，2026-12-03）。
 
 ## 两份日志，别混
 
@@ -38,24 +38,15 @@ git push origin source --tags
 
 ## [待发布]
 
-- content: 新增 lab news `_lab_news/our-fall-conference-2026-poster-award.md`（2026-12-02 颁奖，Rezwanul Ashraf Ruddro 海报获 O.U.R. Fall Conference Graduate STEM 第三名），照片缩到长边 1600 放在 `images/lab/news/2026-12-02-our-poster-award/`，封面用领奖合影；海报 PDF 放 `files/posters/2026_Learning_by_Doing_Poster.pdf`；11-13 海报文在 Rezwanul 一节加 Update 链到获奖文和海报 PDF；`_data/web/news.yml` 加一条首页 news。
-- chore: `.gitignore` 加 `_inbox/`（素材投放区，整理后原件删除）。
-- content: 海报改为图片直接显示在获奖文里（`images/lab/news/2026-12-02-our-poster-award/poster.jpg`，宽 2400），删掉 `files/posters/2026_Learning_by_Doing_Poster.pdf`；11-13 海报文的 Update 改成只链获奖文。
-- content: `_data/web/research.yml` 新增项目 "Voice-Driven AI Tutors in a Virtual Robotics Workshop"（Rezwanul，2026-09 → 2026-12，focus [2, 5]），配图 `images/research/2026_VoiceTutorWorkshop.jpg`（海报 UR10e 站截图，1600×900），Poster 链到获奖文里的 `poster.jpg`；摘要写明延迟只量了语言模型一步、答案正确性未经人工评分。
-- content: `_data/profile/teaching.yml` 加 Spring 2027 课表：新增 "ST: Robotics"（code `INEN 5301-04`，放列表最上面，简介注明同时开线上本科段 INEN 4399-47F，课程内容待补）；"ST: AR/VR in Manufacturing" 加学期 "Spring 2027 (INEN 6301-04)"，code 保持 `INEN 5301-01` 不动，CV 里 `#inen-5301-01` 锚点不断。ENGR 6320（Dissertation）不上 teaching 页。
-- content: 新增 lab news `_lab_news/cobot-courses-fall-2026-wrap-up.md`（INEN 5301 + INEN 6301 Fall 2026 结课总结，2026-12-02 最后一次 lab session），两张照片缩到长边 1600 放在 `images/lab/news/2026-12-02-cobot-fall-2026-wrap-up/`，封面用最后一节课合影；正文链回本学期三篇 lab 比赛文，引用结课寄语并链 LinkedIn 帖；`_data/web/news.yml` 加一条首页 news。
-- content: `cobot-courses-fall-2026-wrap-up.md` 改写成以本人口吻写给学生的一封信（标题 "A Letter to My Fall 2026 Robotics Students"），素材来自结课邮件和 LinkedIn 帖；两张图加 caption（封面 11-18 感恩节前最后一节课，正文图 12-02 Lucas 155 最后一次 lab session 与 UR10e 合影）；首页 news 链接文字改为 "Read my letter to the class"。
-- feat: `_layouts/lab_news.html` 支持 front matter `cover_caption`（封面下方 figcaption），`_sass/components/_lab-news.scss` 给 `.labnews-cover figcaption` 加样式（同 gallery caption）。
-- style: 图片 caption 改为斜体居中（`.labnews-cover figcaption`、`.labnews-gallery-item figcaption`），lab news 和 blog 正文里的图都生效；视频 caption 不变。
-- content: 结课信加三段学生细节（课堂、坚持、互助），并感谢自愿参加 seminar 和 user study 的学生；不写具体成绩。
-
-- content: 新增 lab news `_lab_news/our-fall-conference-2026-posters.md`（2026-11-13 O.U.R. Fall Conference，Paniz Bioucki 与 Rezwanul Ashraf Ruddro 的海报），三张照片缩到长边 1600 放在 `images/lab/news/2026-11-13-our-fall-conference/`，封面用两人合影；`_data/web/news.yml` 加一条首页 news 链到该文。
-
 ---
 
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.4.0] - 2026-12-03
+
+**O.U.R. 秋季会议与结课。** 新增三篇 lab news：11-13 两张会议海报（Paniz、Rezwanul），12-02 Rezwanul 海报获 Graduate STEM 第三名（海报以图片嵌入，不再附 PDF），以及 INEN 5301/6301 Fall 2026 结课信（本人口吻，含学生细节，不写成绩）。各配首页 news。research.yml 新增 Voice-Driven AI Tutors 项目，Poster 链到获奖文海报图。teaching.yml 加 Spring 2027：新课 ST: Robotics（INEN 5301-04），AR/VR in Manufacturing 加学期。lab news 布局支持 `cover_caption`，图片 caption 全站改为斜体居中。`.gitignore` 加 `_inbox/`。
 
 ### [3.3.10] - 2026-12-01
 
