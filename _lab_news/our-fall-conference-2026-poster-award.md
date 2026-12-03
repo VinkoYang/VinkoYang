@@ -19,8 +19,9 @@ station. The student asks a question by voice, and the tutor answers from the
 station's notes, then lights up and moves the part it names. The whole pipeline
 runs offline on one PC. The system and its first test results are described in
 our [earlier post on the two lab posters](/lab/news/our-fall-conference-2026-posters/),
-and the full poster is available
-[here](/files/posters/2026_Learning_by_Doing_Poster.pdf).
+and the full poster is shown below.
+
+![Full poster: Learning by Doing, Without the Danger: Voice-Driven AI Tutors in a Virtual Robotics Workshop, by Rezwanul Ashraf Ruddro](/images/lab/news/2026-12-02-our-poster-award/poster.jpg)
 
 ![Rezwanul Ashraf Ruddro at the awards ceremony, with his poster on the screens](/images/lab/news/2026-12-02-our-poster-award/awards-ceremony.jpg)
 
