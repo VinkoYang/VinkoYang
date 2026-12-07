@@ -41,7 +41,7 @@ git push origin source --tags
 - content: `_data/profile/teaching.yml` Spring 2027 新课改正式名 "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"，code 改 `INEN 4399/5301`（两段都 online），简介换成课程正式描述（ROS 2、运动学、粒子滤波、A*/RRT、PID/MPC，全仿真）。锚点由 `#inen-5301-04` 变 `#inen-4399/5301`，站内无引用。
 - content: "ST: Collab Robot Ops Pro" 全站改全名 "ST: Collaborative Robot Operations and Programming"（`teaching.yml`、`experience.yml` 两处、`_pages/home.md`），锚点 `#inen-5301-02` 不变。
 - feat: `teaching.yml` 新增可选字段 `posts:`（站内 lab news / blog 链接），`_pages/teaching.md` 渲染成 "Lab News & Blog" 一行（fa-newspaper 图标，同窗口打开）。INEN 5301-02 挂 3 条（Fall 2026 结课信、UR10e 入门 blog、Fall 2025 cohort），INEN 6301 挂 5 条（结课信、三篇 Advanced Robotics lab news、UR10e 入门 blog）。
-- content: `_data/web/equipment.yml` 新增两张设备卡（2026-12-04 到货）：Orbbec Gemini 305（腕装近距双目深度相机）、Orbbec Pulsar ME450 3D LiDAR（dToF，新 category "3D LiDAR"）。规格来自 orbbec.com 产品页和 ME450 datasheet V1.1。`image` 暂空，显示占位图标，照片待补。未加进 Orbbec 入门 blog 的 `equipment_id`。
+- content: `_data/web/equipment.yml` 新增两张设备卡（2026-12-04 到货）：Orbbec Gemini 305（腕装近距双目深度相机）、Orbbec Pulsar ME450 3D LiDAR（dToF，新 category "3D LiDAR"）。规格来自 orbbec.com 产品页和 ME450 datasheet V1.1。图片 `images/lab/equip_orbbec_gemini_305.jpg`、`equip_orbbec_pulsar_me450.jpg`（1600×900，16:9，卡片缩略图按 1:1 居中裁切，两侧标题字被裁）。未加进 Orbbec 入门 blog 的 `equipment_id`。
 
 ---
 
