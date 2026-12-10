@@ -43,6 +43,7 @@ git push origin source --tags
 - feat: `teaching.yml` 新增可选字段 `posts:`（站内 lab news / blog 链接），`_pages/teaching.md` 渲染成 "Lab News & Blog" 一行（fa-newspaper 图标，同窗口打开）。INEN 5301-02 挂 3 条（Fall 2026 结课信、UR10e 入门 blog、Fall 2025 cohort），INEN 6301 挂 5 条（结课信、三篇 Advanced Robotics lab news、UR10e 入门 blog）。
 - content: `_data/web/equipment.yml` 新增两张设备卡（2026-12-04 到货）：Orbbec Gemini 305（腕装近距双目深度相机）、Orbbec Pulsar ME450 3D LiDAR（dToF，新 category "3D LiDAR"）。规格来自 orbbec.com 产品页和 ME450 datasheet V1.1。卡片图 `images/lab/equip_orbbec_gemini_305.jpg`、`equip_orbbec_pulsar_me450.jpg`（800×800 方图）。未加进 Orbbec 入门 blog 的 `equipment_id`。
 - content: 新增两篇设备入门 blog（Teaching & Learning）：`_posts/2026-12-07-orbbec-gemini-305-onboarding-path.md`（与 335L 对比表、SDK v2、ROS 2 launch 文件是 `gemini_301_series.launch.py`、腕装 hand-eye 标定）和 `_posts/2026-12-07-pulsar-me450-onboarding-path.md`（供电、以太网默认 IP、视场盲区和垂直视场偏上、扫描模式与点密度表、SDK v2.6.3+ 与 `lidar.launch.py`）。`equipment_id` 挂上，两张卡片出现 Training Guide 按钮。cover 为 `images/blog/equip_orbbec_gemini_305.webp`、`equip_orbbec_pulsar_me450.webp`（1600×900，原先误放 lab 的 16:9 图）。ME450 数字全部出自 datasheet V1.1。
+- content: `_data/web/projects.yml` 新增 Projects 卡片 "Awesome AR / VR / MR / XR"（GitHub 上自己维护的 AR/VR/MR/XR 资源清单，2026-03 起，持续更新），无封面图，用默认图标。feat: 进行中的项目不写 `end_date`，`_pages/projects.md` 排序改 `sort: "end_date", "last" | reverse`，无 end_date 的排最前、显示 "Present"；yml 头注释把 `end_date` 移到可选字段。页面导语和 SEO description 改为 "Software and open resources I have built and maintain…"，description 加上这份清单。
 
 ---
 

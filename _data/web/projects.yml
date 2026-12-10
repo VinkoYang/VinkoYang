@@ -5,10 +5,11 @@
 #
 # Required fields:
 #   title       — project name (also used to generate the anchor ID on the page)
-#   end_date    — YYYY-MM, used for sorting (use an estimated date for ongoing work)
 #   abstract    — one-paragraph summary
 #
 # Optional fields:
+#   end_date    — YYYY-MM, used for sorting. Omit for ongoing work: the card
+#                 then shows "Present" and sorts above every dated entry.
 #   image       — path relative to /images/, e.g. "projects/wherefold.png"
 #   start_date  — YYYY-MM
 #   role        — your role on the project, e.g. "Solo developer"
@@ -21,6 +22,19 @@
 #     docs      — full external URL to documentation
 #     blog      — write-up about this project: a site-relative path
 #                 (e.g. "/blogs/building-wherefold/") or a full external URL
+
+- title: "Awesome AR / VR / MR / XR"
+  start_date: "2026-03"
+  role: "Curator and maintainer"
+  status: "Ongoing, open to contributions"
+  stack:
+    - "Augmented Reality"
+    - "Virtual Reality"
+    - "Mixed Reality"
+    - "Extended Reality"
+  abstract: "A curated list of resources on augmented, virtual, mixed, and extended reality (AR/VR/MR/XR), which I maintain on GitHub and keep adding to as new research comes out. The list is organized by topic. It covers background knowledge (tracking and SLAM, rendering, interaction techniques, XR hardware, and machine learning for XR) and the frameworks and SDKs for cross-platform, AR, VR, mixed-reality, and web-based development. It also lists courses and tutorials for Unity and Unreal, standards, conferences, and research labs, and papers grouped into 3D reconstruction and tracking, human–XR interaction, and perception in XR. Suggestions and pull requests are welcome, and the repository's CONTRIBUTING.md explains how to add an entry."
+  links:
+    github: "https://github.com/VinkoYang/Awesome-AR-VR-MR-XR"
 
 - title: "AR Beam Learning Module"
   image: "projects/ar-beam-learning-module.jpg"
