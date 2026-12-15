@@ -74,10 +74,12 @@ You will fit in well if you **use AI tools** in your work, **can code**, and hav
 
 There are **no funded (RA) positions** at this time. Admission to either program goes through Lamar University's graduate application.
 
-If you would like to work with the XRAI Lab, email <a href="mailto:{{ site.email }}?subject=Prospective%20student%20-%20XRAI%20Lab">{{ site.email }}</a> with:
+If you would like to work with the XRAI Lab, email <a href="mailto:{{ site.email }}?subject=%5BXRAI-2027%5D%20Prospective%20student">{{ site.email }}</a> with **`[XRAI-2027]`** in the subject line, and include:
 
 1. your **CV**, and
 2. a short description of a **research idea** you want to pursue — ideally connected to one of the [research focus areas](#research-focus) above.
+
+I read every email, but I can only reply to those that fit the lab's current work. Emails without `[XRAI-2027]` in the subject may not get a reply.
 
 ## Recent Research
 

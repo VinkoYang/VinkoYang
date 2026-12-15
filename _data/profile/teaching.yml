@@ -16,22 +16,33 @@
 #   video_playlist:            # 可选，课程视频播放列表
 #     url: "https://www.youtube.com/watch?v=xxx&list=xxx"
 #     date: "2026-09"          # YYYY-MM，用于 /videos/ 排序（取最新一条视频的时间）
+#   posts:                     # 可选，相关 lab news / blog，站内路径，新的在前
+#     - title: "标题"
+#       url: "/lab/news/xxx/"  # lab news 用 /lab/news/<文件名>/，blog 用 /blogs/<文件名去日期>/
 
 
-- code: "INEN 5301-04"
-  name: "ST: Robotics"
+- code: "INEN 4399/5301"
+  name: "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"
   semesters:
     - "Spring 2027"
   description: >
-    A special topics course in robotics, offered in Spring 2027 as an in-person
-    graduate section (INEN 5301-04) and an online undergraduate section
-    (INEN 4399-47F).
+    This course introduces the computational methods behind wheeled mobile robots
+    and robot arms. It starts with node communication in the Robot Operating System
+    (ROS 2) and kinematic modeling of a differential-drive robot and a serial
+    manipulator. It then covers state estimation with the particle filter, graph
+    search and sampling-based motion planning (A* and RRT), and feedback control
+    with PID and model predictive control (MPC). All work is done in simulation.
+    No physical robot is required. For each method, students first write a small
+    implementation from scratch in Python or MATLAB. Then they run the standard
+    ROS 2 implementation in Gazebo and compare the two. In the final project,
+    students connect estimation, planning, and control into one navigation
+    pipeline and test it in simulation. Offered online.
   syllabus: ""
   textbooks: []
   projects: []
 
 - code: "INEN 5301-02"
-  name: "ST: Collab Robot Ops Pro"
+  name: "ST: Collaborative Robot Operations and Programming"
   semesters:
     - "Fall 2024"
     - "Fall 2025"
@@ -72,6 +83,13 @@
       url: "https://www.youtube.com/playlist?list=PLB6iRphjkIHI"
     - title: "Universal Robots Academy Free e-Learning Courses"
       url: "https://academy.universal-robots.com/free-e-learning/"
+  posts:
+    - title: "A Letter to My Fall 2026 Robotics Students"
+      url: "/lab/news/cobot-courses-fall-2026-wrap-up/"
+    - title: "Getting Started with the UR10e Cobot"
+      url: "/blogs/ur10e-onboarding-path/"
+    - title: "Fall 2025 Cohort Wraps Up"
+      url: "/lab/news/inen5301-fall2025-cohort/"
 
 - code: "INEN 5301-01"
   name: "ST: AR/VR in Manufacturing"
@@ -126,6 +144,17 @@
     - title: "User manual - UR10e e-Series"
       url: "https://www.universal-robots.com/download/manuals-e-seriesur20ur30/user/ur10e/512/user-manual-ur10e-e-series-sw-512-english-international-en/"
   projects: []
+  posts:
+    - title: "A Letter to My Fall 2026 Robotics Students"
+      url: "/lab/news/cobot-courses-fall-2026-wrap-up/"
+    - title: "Conveyor-Fed Palletizing Cycle-Time Challenge"
+      url: "/lab/news/advanced-robotics-cobot-palletizing-challenge/"
+    - title: "Conveyor and Sensor I/O Pick-and-Place Race"
+      url: "/lab/news/advanced-robotics-cobot-io-race/"
+    - title: "Cobot Lab Session and a Pick-and-Place Race"
+      url: "/lab/news/advanced-robotics-cobot-lab-session/"
+    - title: "Getting Started with the UR10e Cobot"
+      url: "/blogs/ur10e-onboarding-path/"
 
 - code: "INEN 6110"
   name: "Professional Seminar"

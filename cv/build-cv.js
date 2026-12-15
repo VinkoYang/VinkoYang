@@ -206,15 +206,15 @@ const conferenceTalks = talks.filter((e) => (e.fields.keywords || '').includes('
 // Student guidance — advisees derived from _data/web/people.yml
 // ---------------------------------------------------------------------------
 
-const byRole = { doctoral_advisor: [], master_advisor: [], undergraduate_advisor: [], high_school_advisor: [] };
+const byRole = { doctoral_advisor: [], master_advisor: [], master_mentor: [], undergraduate_advisor: [], high_school_advisor: [] };
 [...(people.students || []), ...(people.alumni || [])].forEach((p) => {
   if (byRole[p.mentoring_role]) byRole[p.mentoring_role].push(p);
 });
 
 const guidanceLine = (p) =>
   `<span class="cv-person">${html(p.name)}</span>` +
-  `<span class="cv-person-meta">${html(p.degree)}, ${html(p.institution || p.location || config.institution)}</span>` +
-  `<span class="cv-person-years">${p.year_start} – ${p.year_end}</span>`;
+  `<span class="cv-person-meta">${html(p.degree)}, ${html(p.institution || p.location || config.institution)}${p.co_advised ? ', co-advised' : ''}</span>` +
+  (p.year_start ? `<span class="cv-person-years">${p.year_start} – ${p.year_end}</span>` : '');
 
 const guidanceList = (list) =>
   list.length ? `<ul class="cv-people">${list.map((p) => `<li>${guidanceLine(p)}</li>`).join('')}</ul>` : '';
@@ -400,6 +400,7 @@ parts.push(
     'Student Guidance',
     (byRole.doctoral_advisor.length ? subhead('Doctoral Dissertation Advisor') + guidanceList(byRole.doctoral_advisor) : '') +
       (byRole.master_advisor.length ? subhead('Master Thesis Advisor') + guidanceList(byRole.master_advisor) : '') +
+      (byRole.master_mentor.length ? subhead('Master Research Mentor') + guidanceList(byRole.master_mentor) : '') +
       (byRole.undergraduate_advisor.length
         ? subhead('Undergraduate Research Advisor') + guidanceList(byRole.undergraduate_advisor)
         : '') +

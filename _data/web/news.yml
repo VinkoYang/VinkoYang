@@ -1,6 +1,12 @@
 # News items shown on the home page sidebar.
 # The 5 most recent are shown; all appear on /allnews.
 # Each entry needs: date, headline
+- date: December 14, 2026
+  headline: "Our abstract <b>‘Can Local Large Language Models Give Reliable Oral Feedback in a Virtual Robotics Laboratory? A Case Study’</b> was accepted for an oral presentation at the <b>IISE Annual Conference & Expo 2027</b> (Louisville, KY, May 22–25, 2027). The work asks whether language models that run on a local computer, without a cloud service, can give students reliable spoken feedback in a VR robotics lab. With <b>Rezwanul Ashraf Ruddro</b> and Weihang Zhu (University of Houston)."
+
+- date: December 11, 2026
+  headline: "Our abstract <b>‘Designing visual cues for tool alignment in virtual reality: A morphological approach and user study of a drilling task’</b> was accepted for presentation at <b>AHFE 2027</b> (Málaga, Spain, July 26–30, 2027). The work compares visual cues that help users hold a hand drill perpendicular to the wall in VR, and comes from our collaboration with the Institute of Product Engineering (IPEK) at Karlsruhe Institute of Technology, with Simon Saurbier, Jill Hemberger, Paniz Bioucki, and Sven Matthiesen — <a href='/lab/news/hms-seminar-saurbier/'>read how the collaboration started</a>."
+
 - date: December 2, 2026
   headline: "<b>INEN 5301: Collaborative Robot Operations and Programming</b> and <b>INEN 6301: Advanced Robotics</b> finished the Fall 2026 semester with a final UR10e lab session. <a href='/lab/news/cobot-courses-fall-2026-wrap-up/'>Read my letter to the class</a>."
 

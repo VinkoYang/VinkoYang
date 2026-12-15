@@ -22,7 +22,7 @@ His work spans interdisciplinary areas including advanced manufacturing, human-c
 user-centered system design, aiming to develop scalable and effective solutions for complex engineering challenges.
 
 Dr. Yang has extensive experience in developing and [teaching]({{ site.url }}{{ site.baseurl }}/teaching) courses
-in robotics and immersive technologies, including ST: Collab Robot Ops Pro, ST: AR/VR in Manufacturing,
+in robotics and immersive technologies, including ST: Collaborative Robot Operations and Programming, ST: AR/VR in Manufacturing,
 Introduction to Robotics, and Robotics and Automation in Manufacturing.
 He is passionate about making complex technologies accessible and impactful through both research and education.
 

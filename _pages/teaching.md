@@ -73,6 +73,19 @@ description: "Courses taught by Dr. Wenhao Yang at Lamar University in robotics,
 </div>
 {% endif %}
 
+{% if course.posts and course.posts.size > 0 %}
+<div style="font-size: 0.9rem; margin-top: var(--space-2);">
+<span style="font-weight: 600; margin-right: var(--space-2);">Lab News &amp; Blog:</span>
+<div style="display: flex; flex-wrap: wrap; column-gap: var(--space-3); row-gap: 4px; margin-top: 1px;">
+{% for post in course.posts %}
+<a href="{{ site.baseurl }}{{ post.url }}" style="display: inline-flex; align-items: center; gap: 6px;">
+  <i class="fa-solid fa-newspaper"></i> {{ post.title }}
+</a>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+
 {% assign has_links = false %}
 {% for lk in course.links %}{% if lk.url and lk.url != "" %}{% assign has_links = true %}{% endif %}{% endfor %}
 {% if has_links %}

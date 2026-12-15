@@ -147,8 +147,8 @@ description: "Education, appointments, grants, awards, and service of Dr. Wenhao
 {% if all_mentored.size > 0 %}
 <div class="section-card">
 <h3>Students and Mentoring</h3>
-{% assign mentoring_categories = "doctoral_advisor,master_advisor,undergraduate_advisor,high_school_advisor,doctoral_committee,master_committee" | split: "," %}
-{% assign mentoring_labels = "Doctoral Dissertation Advisor,Master Thesis Advisor,Undergraduate Research Advisor,High School Research Advisor,Doctoral Dissertation Committee,Master Thesis Committee" | split: "," %}
+{% assign mentoring_categories = "doctoral_advisor,master_advisor,master_mentor,undergraduate_advisor,high_school_advisor,doctoral_committee,master_committee" | split: "," %}
+{% assign mentoring_labels = "Doctoral Dissertation Advisor,Master Thesis Advisor,Master Research Mentor,Undergraduate Research Advisor,High School Research Advisor,Doctoral Dissertation Committee,Master Thesis Committee" | split: "," %}
 {% for cat in mentoring_categories %}
   {% assign cat_students = all_mentored | where: "mentoring_role", cat %}
   {% if cat_students.size > 0 %}
@@ -157,7 +157,7 @@ description: "Education, appointments, grants, awards, and service of Dr. Wenhao
 <h4 style="margin-top: var(--space-4); margin-bottom: var(--space-2);">{{ mentoring_labels[cat_index] }}</h4>
 <ul>
     {% for student in sorted_students %}
-<li>{{ student.name }}{% if student.location %}, {{ student.location }}{% elsif student.affiliation %}, {{ student.affiliation }}{% endif %}{% if student.degree or student.year_start %} ({% if student.degree %}{{ student.degree }}{% endif %}{% if student.degree and student.year_start %}, {% endif %}{% if student.year_start %}{{ student.year_start }}{% if student.year_end %} – {{ student.year_end }}{% endif %}{% endif %}){% endif %}{% if student.thesis %}<br><span style="font-size: 0.9em; color: var(--text-secondary);">Thesis: {{ student.thesis }}</span>{% endif %}</li>
+<li>{{ student.name }}{% if student.location %}, {{ student.location }}{% elsif student.affiliation %}, {{ student.affiliation }}{% endif %}{% if student.degree or student.year_start %} ({% if student.degree %}{{ student.degree }}{% endif %}{% if student.degree and student.year_start %}, {% endif %}{% if student.year_start %}{{ student.year_start }}{% if student.year_end %} – {{ student.year_end }}{% endif %}{% endif %}){% endif %}{% if student.co_advised %}, co-advised{% endif %}{% if student.thesis %}<br><span style="font-size: 0.9em; color: var(--text-secondary);">Thesis: {{ student.thesis }}</span>{% endif %}</li>
     {% endfor %}
 </ul>
   {% endif %}

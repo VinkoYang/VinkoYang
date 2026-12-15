@@ -11,6 +11,16 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.5.0"
+  date: 2026-12-15
+  changes:
+    - "New team members: Nhat Ton and Ayesha Khatun (Doctor of Engineering students; Ayesha is co-advised) and Mohammed Abdullah Al Akib (M.S. student)."
+    - "The About page and CV list Master Research Mentor separately from Master Thesis Advisor, for master's students who are not writing a thesis."
+    - "News: abstracts accepted at AHFE 2027 (Málaga, Spain) and for an oral presentation at the IISE Annual Conference & Expo 2027 (Louisville, KY)."
+    - "New equipment: the Orbbec Gemini 305 depth camera and the Orbbec Pulsar ME450 3D LiDAR, each with an onboarding blog post."
+    - "The Teaching page uses full course names, gives the Spring 2027 robotics course its official title and description, and links courses to related lab news and blog posts."
+    - "New on the Projects page: Awesome AR / VR / MR / XR, a resource list on GitHub. Ongoing projects are listed first."
+
 - version: "3.4.0"
   date: 2026-12-03
   changes:

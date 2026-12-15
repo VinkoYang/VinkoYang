@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.4.0**（`source` 分支，已发布，2026-12-03）。
+**当前版本：v3.5.0**（`source` 分支，已发布，2026-12-15）。
 
 ## 两份日志，别混
 
@@ -43,6 +43,20 @@ git push origin source --tags
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.5.0] - 2026-12-15
+
+**团队与指导角色。** `people.yml` 新增 Nhat Ton（ME DE，2026 起）、Ayesha Khatun（IE DE，2026 起，与 Dr. James Curry 共同指导）、Mohammed Abdullah Al Akib（M.S. ME，2026 起），都上 Team 页，带照片（400×400 头肩裁图）、邮箱、LinkedIn。新增 `mentoring_role: master_mentor`（不写 thesis 的硕士，本人是 research mentor），About 页和 CV 单列 "Master Research Mentor"，Team 页仍归在 "Master's Students"（`team.md` 分组改为一组可含多个 role）；Amrit Silwal、Akib 用它。新增可选字段 `co_advised`，About 和 CV 标 "co-advised"。CV 的 guidanceLine 缺 `year_start` 时不再印 "undefined"。首字母头像规格（`#304B8E` 底、`#FFF3E7` 字）写进 `people.yml` 注释，删掉 5 个模板遗留紫色 SVG。
+
+**招生邮件暗号。** `lab.md` 招生段要求邮件主题带 `[XRAI-2027]`，mailto 预填主题，段末说明不一定每封都回。用来区分读过页面的申请和群发套磁，配合 Outlook 规则；暗号含年份，换届要改。
+
+**News。** AHFE 2027 摘要录用（12-11，与 KIT IPEK 合作）、IISE Annual 2027 摘要录用为 oral（12-14）。都只写摘要录用，full paper 未交。
+
+**设备。** `equipment.yml` 加 Orbbec Gemini 305 和 Pulsar ME450（新 category "3D LiDAR"）两张卡，配两篇入门 blog（`equipment_id` 挂上，卡片出现 Training Guide 按钮），规格出自 orbbec.com 和 ME450 datasheet V1.1。
+
+**教学。** Spring 2027 新课改正式名 "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"（`INEN 4399/5301`），换官方简介；"Collab Robot Ops Pro" 全站改全名。`teaching.yml` 新增可选字段 `posts:`，Teaching 页给课程挂相关 lab news / blog 链接。
+
+**Projects。** 新增 "Awesome AR / VR / MR / XR" 卡片；进行中项目不写 `end_date`，排最前并显示 "Present"；页面导语和 SEO description 改写。
 
 ### [3.4.0] - 2026-12-03
 

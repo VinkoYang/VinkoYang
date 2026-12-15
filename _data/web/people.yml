@@ -88,9 +88,9 @@ collaborators:
   - name: "Dongfang Liu"
     last_name: "Liu"
     show_collaborator: true
-    affiliation: "Rochester Institute of Technology (RIT)"
-    website: "https://www.rit.edu/directory/dxleec-dongfang-liu"
-    email: "dongfang.liu@rit.edu"
+    affiliation: "Purdue University"
+    website: "https://dongfang-liu.github.io/"
+    email: "dfliu@purdue.edu"
 
   - name: "Qifan Wang"
     last_name: "Wang"
@@ -130,6 +130,8 @@ collaborators:
 #   show_about – true → show in about.md "Students and Mentoring" list
 # Card fields (team.md):
 #   photo    – relative path under images/ (e.g. team/mobin.jpg)
+#              没照片时用首字母 SVG：viewBox 0 0 200 200 的圆，底色 #304B8E，
+#              字色 #FFF3E7（Georgia 72 粗体，居中，y=118）
 #   info     – short role label shown on the card, e.g. "Ph.D. Student",
 #              "M.S. Student", "DE Student", "Undergraduate Research Assistant",
 #              "High School Research Intern"
@@ -142,11 +144,14 @@ collaborators:
 #   year     – enrollment year or range (e.g. "2024 – now")
 # mentoring_role – controls which "Students and Mentoring" subsection (about.md)
 #                  and CV "Student Guidance" subhead (build-cv.js) the entry falls under.
-#                  Valid values: doctoral_advisor | master_advisor |
+#                  Valid values: doctoral_advisor | master_advisor | master_mentor |
+#                  master_advisor = thesis advisor；master_mentor = 非 thesis 硕士的研究 mentor
 #                                undergraduate_advisor | high_school_advisor |
 #                                doctoral_committee | master_committee
 # Research link field:
 #   website  – URL linked when the name appears in research.yml authors/mentors
+# Optional:
+#   co_advised – true → about.md 和 CV 在这一行后标 "co-advised"（本人是共同导师）
 # -----------------------------------------------------------------------------
 # EXAMPLE:
 # students:
@@ -235,7 +240,7 @@ students:
   - name: Amrit Silwal
     show_team: true
     show_about: true
-    mentoring_role: master_advisor
+    mentoring_role: master_mentor
     photo: team/amrit.jpg
     info: M.S. Student
     lamar_id: L20661227
@@ -245,6 +250,20 @@ students:
     year_start: 2026
     year_end: now
     website: "https://www.linkedin.com/in/amrit-silwal-5a7368439/"
+
+  # 非 thesis 硕士，本人是 research mentor（不是 thesis advisor）。
+  - name: Mohammed Abdullah Al Akib
+    show_team: true
+    show_about: true
+    mentoring_role: master_mentor
+    photo: team/akib.jpg
+    info: M.S. Student
+    email: malakib@lamar.edu
+    location: Lamar University
+    degree: M.S. Mechanical Engineering
+    year_start: 2026
+    year_end: now
+    website: "https://www.linkedin.com/in/mohammed-abdullah-al-akib-734ab0159/"
 
   - name: Ayden J Hicks
     show_team: true
@@ -298,6 +317,34 @@ students:
     year_start: 2026
     year_end: now
     website: "https://www.linkedin.com/in/rohithn10/"
+
+  - name: Nhat Ton
+    show_team: true
+    show_about: true
+    mentoring_role: doctoral_advisor
+    photo: team/nhat-ton.jpg
+    info: DE Student
+    email: nton@lamar.edu
+    location: Lamar University
+    degree: Doctor of Engineering in Mechanical Engineering
+    year_start: 2026
+    year_end: now
+    website: "https://www.linkedin.com/in/nhat-ton-0babb720b/"
+
+  # 共同导师，主导师 Dr. James Curry。
+  - name: Ayesha Khatun
+    show_team: true
+    show_about: true
+    mentoring_role: doctoral_advisor
+    co_advised: true
+    photo: team/ayesha.jpg
+    info: DE Student (Co-advised)
+    email: akhatun1@lamar.edu
+    location: Lamar University
+    degree: Doctor of Engineering in Industrial Engineering
+    year_start: 2026
+    year_end: now
+    website: "https://www.linkedin.com/in/ayesha-khatun-0354a8217/"
 
 
 

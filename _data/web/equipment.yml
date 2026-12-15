@@ -542,6 +542,22 @@
     Its wide 90° depth field of view and rugged housing suit cameras mounted on mobile robots and arms.
   manual: "https://www.orbbec.com/docs/orbbec-gemini-330-series-documentation/"
 
+- name: "Orbbec Gemini 305"
+  category: "Depth Camera"
+  image: "lab/equip_orbbec_gemini_305.jpg"
+  description: >
+    A compact stereo depth camera (42 × 42 × 23 mm, 68 g) built for mounting on a robot's wrist, with an 18 mm baseline and an ideal depth range of 7 to 50 cm.
+    Its close working range suits pick-and-place and grasping, where the camera rides on the arm and looks at objects just in front of the gripper.
+  manual: "https://doc.orbbec.com/documentation/Gemini%20305%20Documentation"
+
+- name: "Orbbec Pulsar ME450 3D LiDAR"
+  category: "3D LiDAR"
+  image: "lab/equip_orbbec_pulsar_me450.jpg"
+  description: >
+    A direct time-of-flight (dToF) 3D scanning LiDAR with a 270° horizontal and 60° vertical field of view, a range of 0.1 to 45 m at 90% reflectivity, and a built-in 6-axis IMU.
+    It connects over 100 Mbps Ethernet, is rated IP67, and is intended for robot localization and navigation, obstacle avoidance, and 3D mapping.
+  manual: "https://doc.orbbec.com/documentation/Orbbec%20Pulsar%20Series%20Documentation"
+
 # Shared equipment: not owned by the XRAI Lab, but available to lab members.
 # `shared: true` moves the card into the Lab page's "Shared Equipment" grid.
 
