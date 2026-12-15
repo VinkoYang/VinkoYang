@@ -130,7 +130,8 @@ collaborators:
 #   show_about – true → show in about.md "Students and Mentoring" list
 # Card fields (team.md):
 #   photo    – relative path under images/ (e.g. team/mobin.jpg)
-#              没照片时用首字母 SVG（参照 team/ayesha.svg）：底色 #304B8E，字色 #FFF3E7
+#              没照片时用首字母 SVG：viewBox 0 0 200 200 的圆，底色 #304B8E，
+#              字色 #FFF3E7（Georgia 72 粗体，居中，y=118）
 #   info     – short role label shown on the card, e.g. "Ph.D. Student",
 #              "M.S. Student", "DE Student", "Undergraduate Research Assistant",
 #              "High School Research Intern"
@@ -262,6 +263,7 @@ students:
     degree: M.S. Mechanical Engineering
     year_start: 2026
     year_end: now
+    website: "https://www.linkedin.com/in/mohammed-abdullah-al-akib-734ab0159/"
 
   - name: Ayden J Hicks
     show_team: true
@@ -327,6 +329,7 @@ students:
     degree: Doctor of Engineering in Mechanical Engineering
     year_start: 2026
     year_end: now
+    website: "https://www.linkedin.com/in/nhat-ton-0babb720b/"
 
   # 共同导师，主导师 Dr. James Curry。
   - name: Ayesha Khatun
@@ -334,13 +337,14 @@ students:
     show_about: true
     mentoring_role: doctoral_advisor
     co_advised: true
-    photo: team/ayesha.svg
+    photo: team/ayesha.jpg
     info: DE Student (Co-advised)
     email: akhatun1@lamar.edu
     location: Lamar University
     degree: Doctor of Engineering in Industrial Engineering
     year_start: 2026
     year_end: now
+    website: "https://www.linkedin.com/in/ayesha-khatun-0354a8217/"
 
 
 
