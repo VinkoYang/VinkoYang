@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- feat: 新增 `mentoring_role: master_mentor`（不写 thesis 的硕士，本人是 research mentor 不是 thesis advisor）。`_pages/about.md` 和 `cv/build-cv.js` 加 "Master Research Mentor" 小节，排在 Master Thesis Advisor 后面；`_pages/team.md` 的分组允许一组含多个 role，master_advisor 和 master_mentor 都归在 "Master's Students" 下。Amrit Silwal 由 `master_advisor` 改为 `master_mentor`。`people.yml`、`student_guidance.yml` 注释同步。
+- content: `people.yml` 新增三名学生，都上 Team 页：Mohammed Abdullah Al Akib（M.S. Mechanical Engineering，2026 起，`master_mentor`）、Nhat Ton（Doctor of Engineering in Mechanical Engineering，2026 起，`doctoral_advisor`）、Ayesha Khatun（Doctor of Engineering in Industrial Engineering，2026 起，`doctoral_advisor` + `co_advised: true`，主导师 Dr. James Curry）。照片 `images/team/akib.jpg`、`nhat-ton.jpg`（400×400，Akib 原图是 LinkedIn #OPENTOWORK 框，裁到只剩脸）；Ayesha 暂用首字母头像 `ayesha.svg`。feat: 新增可选字段 `co_advised`，`_pages/about.md` 和 `cv/build-cv.js` 在该行后标 "co-advised"。`cv/build-cv.js` 的 guidanceLine 在没有 `year_start` 时不输出年份（之前会印出 "undefined"）。
 - content: `_pages/lab.md` 招生段要求邮件主题带暗号 `[XRAI-2027]`（mailto 预填主题改为 `[XRAI-2027] Prospective student`），段末加一句 "I read every email, but I can only reply to those that fit…"。目的：区分读过页面的申请和群发套磁，配合 Outlook 规则分拣。暗号含年份，换届时要改。
 - content: `_data/web/news.yml` 新增 2026-12-14 news：IISE Annual 2027 摘要录用（oral presentation，Louisville 2027-05-22 至 25），合作者 Rezwanul、Weihang Zhu (UH)。只写摘要录用；proceedings paper 截止 2027-01-17 未交。
 - content: `_data/web/news.yml` 新增 2026-12-11 news：AHFE 2027 摘要录用（Paper ID 551，与 KIT IPEK 合作，Málaga 2027-07-26 至 30），链接 Saurbier 讲座 lab news。只写摘要录用，full paper（2027-02-05）未交。

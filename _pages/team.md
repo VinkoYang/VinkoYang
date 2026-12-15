@@ -44,12 +44,20 @@ moved back here to keep the Lab page short. Students come from people.yml
 Same category/label vocabulary as about.md's "Students and Mentoring" list, so a
 member's mentoring_role decides both places at once. Anyone without a
 mentoring_role falls through to the unlabelled grid rendered last.
+A group may hold several roles (comma-separated): master_advisor (thesis)
+and master_mentor (non-thesis) both show under "Master's Students".
 {% endcomment %}
-{% assign student_groups = "doctoral_advisor,master_advisor,undergraduate_advisor,high_school_advisor" | split: "," %}
+{% assign student_groups = "doctoral_advisor;master_advisor,master_mentor;undergraduate_advisor;high_school_advisor" | split: ";" %}
+{% assign grouped_roles = "doctoral_advisor,master_advisor,master_mentor,undergraduate_advisor,high_school_advisor" | split: "," %}
 {% assign student_group_labels = "Doctoral Students,Master's Students,Undergraduate Researchers,High School Researchers" | split: "," %}
 {% assign grouped_count = 0 %}
 {% for group in student_groups %}
-{% assign group_students = visible_students | where: "mentoring_role", group %}
+{% assign group_roles = group | split: "," %}
+{% assign group_students = visible_students | where: "mentoring_role", group_roles[0] %}
+{% for role in group_roles offset: 1 %}
+{% assign more_students = visible_students | where: "mentoring_role", role %}
+{% assign group_students = group_students | concat: more_students %}
+{% endfor %}
 {% if group_students.size > 0 %}
 {% assign grouped_count = grouped_count | plus: group_students.size %}
 <h2 class="team-group-title">{{ student_group_labels[forloop.index0] }}</h2>
@@ -65,7 +73,7 @@ mentoring_role falls through to the unlabelled grid rendered last.
 {% if grouped_count < visible_students.size %}
 <div class="team-grid team-grid-ungrouped">
 {% for member in visible_students %}
-{% unless student_groups contains member.mentoring_role %}
+{% unless grouped_roles contains member.mentoring_role %}
 {% include team_card.html member=member %}
 {% endunless %}
 {% endfor %}
