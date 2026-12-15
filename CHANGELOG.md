@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.4.0**（`source` 分支，已发布，2026-12-03）。
+**当前版本：v3.5.0**（`source` 分支，已发布，2026-12-15）。
 
 ## 两份日志，别混
 
@@ -38,25 +38,25 @@ git push origin source --tags
 
 ## [待发布]
 
-- content: Ayesha Khatun 换真照片 `images/team/ayesha.jpg`（400×400，从 LinkedIn 头像裁头肩），删掉首字母头像 `ayesha.svg`；`people.yml` 的 photo 注释改为直接写首字母 SVG 规格。Akib、Nhat Ton、Ayesha Khatun 补 LinkedIn（`website` 字段）。
-- style: 无照片首字母头像 `images/team/ayesha.svg` 配色由紫底白字 `#7c3aed`/white 改为深蓝底米色字 `#304B8E`/`#FFF3E7`（对比度 7.6:1），`people.yml` 的 photo 注释写明这套配色。删除模板遗留、站内无引用的 5 个紫色头像 `images/team/{albert-hibbs,george-zweig,robert-hellwarth,thomas-curtright,william-frazer}.svg`。
-- feat: 新增 `mentoring_role: master_mentor`（不写 thesis 的硕士，本人是 research mentor 不是 thesis advisor）。`_pages/about.md` 和 `cv/build-cv.js` 加 "Master Research Mentor" 小节，排在 Master Thesis Advisor 后面；`_pages/team.md` 的分组允许一组含多个 role，master_advisor 和 master_mentor 都归在 "Master's Students" 下。Amrit Silwal 由 `master_advisor` 改为 `master_mentor`。`people.yml`、`student_guidance.yml` 注释同步。
-- content: `people.yml` 新增三名学生，都上 Team 页：Mohammed Abdullah Al Akib（M.S. Mechanical Engineering，2026 起，`master_mentor`）、Nhat Ton（Doctor of Engineering in Mechanical Engineering，2026 起，`doctoral_advisor`）、Ayesha Khatun（Doctor of Engineering in Industrial Engineering，2026 起，`doctoral_advisor` + `co_advised: true`，主导师 Dr. James Curry）。照片 `images/team/akib.jpg`、`nhat-ton.jpg`（400×400，Akib 原图是 LinkedIn #OPENTOWORK 框，裁到只剩脸）；Ayesha 暂用首字母头像 `ayesha.svg`。feat: 新增可选字段 `co_advised`，`_pages/about.md` 和 `cv/build-cv.js` 在该行后标 "co-advised"。`cv/build-cv.js` 的 guidanceLine 在没有 `year_start` 时不输出年份（之前会印出 "undefined"）。
-- content: `_pages/lab.md` 招生段要求邮件主题带暗号 `[XRAI-2027]`（mailto 预填主题改为 `[XRAI-2027] Prospective student`），段末加一句 "I read every email, but I can only reply to those that fit…"。目的：区分读过页面的申请和群发套磁，配合 Outlook 规则分拣。暗号含年份，换届时要改。
-- content: `_data/web/news.yml` 新增 2026-12-14 news：IISE Annual 2027 摘要录用（oral presentation，Louisville 2027-05-22 至 25），合作者 Rezwanul、Weihang Zhu (UH)。只写摘要录用；proceedings paper 截止 2027-01-17 未交。
-- content: `_data/web/news.yml` 新增 2026-12-11 news：AHFE 2027 摘要录用（Paper ID 551，与 KIT IPEK 合作，Málaga 2027-07-26 至 30），链接 Saurbier 讲座 lab news。只写摘要录用，full paper（2027-02-05）未交。
-- content: `_data/profile/teaching.yml` Spring 2027 新课改正式名 "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"，code 改 `INEN 4399/5301`（两段都 online），简介换成课程正式描述（ROS 2、运动学、粒子滤波、A*/RRT、PID/MPC，全仿真）。锚点由 `#inen-5301-04` 变 `#inen-4399/5301`，站内无引用。
-- content: "ST: Collab Robot Ops Pro" 全站改全名 "ST: Collaborative Robot Operations and Programming"（`teaching.yml`、`experience.yml` 两处、`_pages/home.md`），锚点 `#inen-5301-02` 不变。
-- feat: `teaching.yml` 新增可选字段 `posts:`（站内 lab news / blog 链接），`_pages/teaching.md` 渲染成 "Lab News & Blog" 一行（fa-newspaper 图标，同窗口打开）。INEN 5301-02 挂 3 条（Fall 2026 结课信、UR10e 入门 blog、Fall 2025 cohort），INEN 6301 挂 5 条（结课信、三篇 Advanced Robotics lab news、UR10e 入门 blog）。
-- content: `_data/web/equipment.yml` 新增两张设备卡（2026-12-04 到货）：Orbbec Gemini 305（腕装近距双目深度相机）、Orbbec Pulsar ME450 3D LiDAR（dToF，新 category "3D LiDAR"）。规格来自 orbbec.com 产品页和 ME450 datasheet V1.1。卡片图 `images/lab/equip_orbbec_gemini_305.jpg`、`equip_orbbec_pulsar_me450.jpg`（800×800 方图）。未加进 Orbbec 入门 blog 的 `equipment_id`。
-- content: 新增两篇设备入门 blog（Teaching & Learning）：`_posts/2026-12-07-orbbec-gemini-305-onboarding-path.md`（与 335L 对比表、SDK v2、ROS 2 launch 文件是 `gemini_301_series.launch.py`、腕装 hand-eye 标定）和 `_posts/2026-12-07-pulsar-me450-onboarding-path.md`（供电、以太网默认 IP、视场盲区和垂直视场偏上、扫描模式与点密度表、SDK v2.6.3+ 与 `lidar.launch.py`）。`equipment_id` 挂上，两张卡片出现 Training Guide 按钮。cover 为 `images/blog/equip_orbbec_gemini_305.webp`、`equip_orbbec_pulsar_me450.webp`（1600×900，原先误放 lab 的 16:9 图）。ME450 数字全部出自 datasheet V1.1。
-- content: `_data/web/projects.yml` 新增 Projects 卡片 "Awesome AR / VR / MR / XR"（GitHub 上自己维护的 AR/VR/MR/XR 资源清单，2026-03 起，持续更新），无封面图，用默认图标。feat: 进行中的项目不写 `end_date`，`_pages/projects.md` 排序改 `sort: "end_date", "last" | reverse`，无 end_date 的排最前、显示 "Present"；yml 头注释把 `end_date` 移到可选字段。页面导语和 SEO description 改为 "Software and open resources I have built and maintain…"，description 加上这份清单。
-
 ---
 
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.5.0] - 2026-12-15
+
+**团队与指导角色。** `people.yml` 新增 Nhat Ton（ME DE，2026 起）、Ayesha Khatun（IE DE，2026 起，与 Dr. James Curry 共同指导）、Mohammed Abdullah Al Akib（M.S. ME，2026 起），都上 Team 页，带照片（400×400 头肩裁图）、邮箱、LinkedIn。新增 `mentoring_role: master_mentor`（不写 thesis 的硕士，本人是 research mentor），About 页和 CV 单列 "Master Research Mentor"，Team 页仍归在 "Master's Students"（`team.md` 分组改为一组可含多个 role）；Amrit Silwal、Akib 用它。新增可选字段 `co_advised`，About 和 CV 标 "co-advised"。CV 的 guidanceLine 缺 `year_start` 时不再印 "undefined"。首字母头像规格（`#304B8E` 底、`#FFF3E7` 字）写进 `people.yml` 注释，删掉 5 个模板遗留紫色 SVG。
+
+**招生邮件暗号。** `lab.md` 招生段要求邮件主题带 `[XRAI-2027]`，mailto 预填主题，段末说明不一定每封都回。用来区分读过页面的申请和群发套磁，配合 Outlook 规则；暗号含年份，换届要改。
+
+**News。** AHFE 2027 摘要录用（12-11，与 KIT IPEK 合作）、IISE Annual 2027 摘要录用为 oral（12-14）。都只写摘要录用，full paper 未交。
+
+**设备。** `equipment.yml` 加 Orbbec Gemini 305 和 Pulsar ME450（新 category "3D LiDAR"）两张卡，配两篇入门 blog（`equipment_id` 挂上，卡片出现 Training Guide 按钮），规格出自 orbbec.com 和 ME450 datasheet V1.1。
+
+**教学。** Spring 2027 新课改正式名 "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"（`INEN 4399/5301`），换官方简介；"Collab Robot Ops Pro" 全站改全名。`teaching.yml` 新增可选字段 `posts:`，Teaching 页给课程挂相关 lab news / blog 链接。
+
+**Projects。** 新增 "Awesome AR / VR / MR / XR" 卡片；进行中项目不写 `end_date`，排最前并显示 "Present"；页面导语和 SEO description 改写。
 
 ### [3.4.0] - 2026-12-03
 
