@@ -39,6 +39,8 @@ git push origin source --tags
 ## [待发布]
 
 - content: `_pages/lab.md` 招生段要求邮件主题带暗号 `[XRAI-2027]`（mailto 预填主题改为 `[XRAI-2027] Prospective student`），段末加一句 "I read every email, but I can only reply to those that fit…"。目的：区分读过页面的申请和群发套磁，配合 Outlook 规则分拣。暗号含年份，换届时要改。
+- content: `_data/web/news.yml` 新增 2026-12-14 news：IISE Annual 2027 摘要录用（oral presentation，Louisville 2027-05-22 至 25），合作者 Rezwanul、Weihang Zhu (UH)。只写摘要录用；proceedings paper 截止 2027-01-17 未交。
+- content: `_data/web/news.yml` 新增 2026-12-11 news：AHFE 2027 摘要录用（Paper ID 551，与 KIT IPEK 合作，Málaga 2027-07-26 至 30），链接 Saurbier 讲座 lab news。只写摘要录用，full paper（2027-02-05）未交。
 - content: `_data/profile/teaching.yml` Spring 2027 新课改正式名 "ST: Foundations of Robotics: Modeling, Estimation, Planning, and Control"，code 改 `INEN 4399/5301`（两段都 online），简介换成课程正式描述（ROS 2、运动学、粒子滤波、A*/RRT、PID/MPC，全仿真）。锚点由 `#inen-5301-04` 变 `#inen-4399/5301`，站内无引用。
 - content: "ST: Collab Robot Ops Pro" 全站改全名 "ST: Collaborative Robot Operations and Programming"（`teaching.yml`、`experience.yml` 两处、`_pages/home.md`），锚点 `#inen-5301-02` 不变。
 - feat: `teaching.yml` 新增可选字段 `posts:`（站内 lab news / blog 链接），`_pages/teaching.md` 渲染成 "Lab News & Blog" 一行（fa-newspaper 图标，同窗口打开）。INEN 5301-02 挂 3 条（Fall 2026 结课信、UR10e 入门 blog、Fall 2025 cohort），INEN 6301 挂 5 条（结课信、三篇 Advanced Robotics lab news、UR10e 入门 blog）。
