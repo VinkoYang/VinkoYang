@@ -130,6 +130,7 @@ collaborators:
 #   show_about – true → show in about.md "Students and Mentoring" list
 # Card fields (team.md):
 #   photo    – relative path under images/ (e.g. team/mobin.jpg)
+#              没照片时用首字母 SVG（参照 team/ayesha.svg）：底色 #304B8E，字色 #FFF3E7
 #   info     – short role label shown on the card, e.g. "Ph.D. Student",
 #              "M.S. Student", "DE Student", "Undergraduate Research Assistant",
 #              "High School Research Intern"

@@ -38,6 +38,7 @@ git push origin source --tags
 
 ## [待发布]
 
+- style: 无照片首字母头像 `images/team/ayesha.svg` 配色由紫底白字 `#7c3aed`/white 改为深蓝底米色字 `#304B8E`/`#FFF3E7`（对比度 7.6:1），`people.yml` 的 photo 注释写明这套配色。删除模板遗留、站内无引用的 5 个紫色头像 `images/team/{albert-hibbs,george-zweig,robert-hellwarth,thomas-curtright,william-frazer}.svg`。
 - feat: 新增 `mentoring_role: master_mentor`（不写 thesis 的硕士，本人是 research mentor 不是 thesis advisor）。`_pages/about.md` 和 `cv/build-cv.js` 加 "Master Research Mentor" 小节，排在 Master Thesis Advisor 后面；`_pages/team.md` 的分组允许一组含多个 role，master_advisor 和 master_mentor 都归在 "Master's Students" 下。Amrit Silwal 由 `master_advisor` 改为 `master_mentor`。`people.yml`、`student_guidance.yml` 注释同步。
 - content: `people.yml` 新增三名学生，都上 Team 页：Mohammed Abdullah Al Akib（M.S. Mechanical Engineering，2026 起，`master_mentor`）、Nhat Ton（Doctor of Engineering in Mechanical Engineering，2026 起，`doctoral_advisor`）、Ayesha Khatun（Doctor of Engineering in Industrial Engineering，2026 起，`doctoral_advisor` + `co_advised: true`，主导师 Dr. James Curry）。照片 `images/team/akib.jpg`、`nhat-ton.jpg`（400×400，Akib 原图是 LinkedIn #OPENTOWORK 框，裁到只剩脸）；Ayesha 暂用首字母头像 `ayesha.svg`。feat: 新增可选字段 `co_advised`，`_pages/about.md` 和 `cv/build-cv.js` 在该行后标 "co-advised"。`cv/build-cv.js` 的 guidanceLine 在没有 `year_start` 时不输出年份（之前会印出 "undefined"）。
 - content: `_pages/lab.md` 招生段要求邮件主题带暗号 `[XRAI-2027]`（mailto 预填主题改为 `[XRAI-2027] Prospective student`），段末加一句 "I read every email, but I can only reply to those that fit…"。目的：区分读过页面的申请和群发套磁，配合 Outlook 规则分拣。暗号含年份，换届时要改。
