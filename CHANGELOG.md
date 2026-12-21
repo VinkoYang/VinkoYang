@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.5.0**（`source` 分支，已发布，2026-12-15）。
+**当前版本：v3.5.1**（`source` 分支，已发布，2026-12-21）。
 
 ## 两份日志，别混
 
@@ -38,15 +38,15 @@ git push origin source --tags
 
 ## [待发布]
 
-- 新增博文 `_posts/2026-12-21-what-is-openusd-a-primer-for-omniverse.md`(Teaching & Learning):OpenUSD 入门，讲 Omniverse 与 USD 的关系、术语表、四个 `usd-core` 动手例子(Hello World、reference + over、variant set、sublayer 覆盖)、time samples 和 UsdPhysics API schema。代码在 usd-core 26.11 / Python 3.14 上实跑，输出照抄。封面 `images/blog/what-is-openusd-a-primer-for-omniverse.webp`:沿用 TTS 那页的纯文字版式，青紫边框，新底色 `D4FC79→96E6A1`,在 `blog_cover.pptx` 副本里做,PowerPoint 导出 1600×900。
-- 代码块加语法高亮和复制键。Rouge 早已输出 token span(`.k` `.s2` `.nf` 等)但站点没有配色规则。配色改用 Rouge 4.7.0 自带主题，不自配：`rougify style github` 生成 `_sass/components/_rouge-github.scss`,`rougify style github.dark --scope '[data-bs-theme="dark"] .highlight'` 生成 `_rouge-github-dark.scss`(文件头写了重新生成的命令，勿手改)。`_code.scss` 只负责导入两份主题、让 `<pre>` 透明以显示主题底色、圆角和复制键位置。注：GitHub 亮色主题的注释灰 `#6e7781` 在其底色上对比度 4.27,略低于 4.5,原样保留。`site.js` 给 `div.highlighter-rouge` / `figure.highlight` 加复制键，复用 BibTeX 的 `.copy-btn`(悬停显示，触屏常显),复制时去掉末尾换行，非安全上下文退回 `execCommand`。重新 `npm run build:js` 生成 `site.min.js`。本地预览核对过：12 个代码块各有一个按钮，复制内容正确，亮/暗两套主题切换正常,Publications 页 24 个 BibTeX 按钮未重复。
-- 新增 `_plugins/usda_lexer.rb`:Rouge 4.7 没有 USD 词法器，文章里的 `.usda` 输出原先只能标 plaintext、没有颜色。插件按 Rouge 标准 token 切分 USDA(说明符/列表操作/组合弧为 `k`,类型含 `[]` 为 `kt`,`@asset@` 为 `sx`,`<path>` 为 `nl`,属性名 `na`,首字母大写的 prim 类型 `nc`),颜色仍取 GitHub 主题。OpenUSD 博文的 5 个输出块改为 ```` ```usda ````。本地预览核对过。
-
 ---
 
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.5.1] - 2026-12-21
+
+**OpenUSD 入门博文。** 新增 Teaching & Learning 文章，讲 Omniverse 与 USD 的关系、术语、四个 usd-core 例子(stage、reference、variant、sublayer)、time samples 和 UsdPhysics schema,代码在 usd-core 26.11 上实跑。封面为纯文字版，青紫边框，新底色 `D4FC79→96E6A1`。**代码块高亮与复制键。** 配色采用 Rouge 自带 GitHub 主题(`github` / `github.dark`,由 `rougify` 生成，不手改),`_code.scss` 只管导入、圆角和按钮位置；`site.js` 给所有代码块加复制键，复用 BibTeX 的 `.copy-btn`。新增 `_plugins/usda_lexer.rb`,给 Rouge 补上 USDA 词法器，```` ```usda ```` 块也有颜色。
 
 ### [3.5.0] - 2026-12-15
 

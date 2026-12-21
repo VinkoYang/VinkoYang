@@ -11,6 +11,12 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.5.1"
+  date: 2026-12-21
+  changes:
+    - "New blog post: What Is OpenUSD? A hands-on primer on Universal Scene Description, the scene format behind NVIDIA Omniverse and Isaac Sim, with Python examples you can run without a GPU."
+    - "Code in blog posts now has GitHub-style syntax colors in light and dark mode, and a copy button on each block."
+
 - version: "3.5.0"
   date: 2026-12-15
   changes:
