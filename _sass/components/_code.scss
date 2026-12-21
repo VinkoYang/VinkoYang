@@ -1,0 +1,71 @@
+// =============================================================
+// Code blocks — Rouge syntax colors + copy button
+// =============================================================
+// kramdown + Rouge already emit token spans (<span class="k">, "s2", ...);
+// this file gives them colors. Colors are CSS variables so dark mode only
+// swaps the palette. Every color is >= 4.5:1 on its code background
+// (light #f0ece4, dark #262520), checked 2026-12-21.
+
+:root {
+  --code-comment: #6b665d;
+  --code-keyword: #8e24aa;
+  --code-string: #276b2b;
+  --code-number: #9a4a06;
+  --code-function: #1565c0;
+  --code-class: #00695c;
+  --code-builtin: #ad1457;
+}
+
+[data-bs-theme="dark"] {
+  --code-comment: #a29d92;
+  --code-keyword: #ce93d8;
+  --code-string: #a5d6a7;
+  --code-number: #ffb74d;
+  --code-function: #90caf9;
+  --code-class: #80cbc4;
+  --code-builtin: #f48fb1;
+}
+
+.highlight {
+  color: var(--text-primary);
+
+  // Comments
+  .c, .c1, .cm, .cs, .cd, .ch, .cpf { color: var(--code-comment); font-style: italic; }
+  .cp { color: var(--code-keyword); }
+
+  // Keywords (def, for, import, with, True, None)
+  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--code-keyword); }
+  .kc, .kt { color: var(--code-number); }
+
+  // Strings
+  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: var(--code-string); }
+
+  // Numbers and constants
+  .m, .mi, .mf, .mh, .mo, .mb, .mx, .il, .no { color: var(--code-number); }
+
+  // Names
+  .nf, .fm { color: var(--code-function); }
+  .nc, .nn { color: var(--code-class); }
+  .nb, .bp, .nd, .ne { color: var(--code-builtin); }
+  .nt, .na { color: var(--code-function); }
+  .nv, .vi, .vc, .vg { color: var(--code-class); }
+
+  .err { color: inherit; background: none; }
+  .gd { color: var(--code-builtin); }
+  .gi { color: var(--code-string); }
+  .ge { font-style: italic; }
+  .gs { font-weight: 600; }
+}
+
+// Copy button on code blocks (reuses .copy-btn from _publication.scss)
+.highlighter-rouge.copy-wrapper .copy-btn,
+.highlight.copy-wrapper .copy-btn {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+// Keep the first line of code clear of the button
+.highlighter-rouge.copy-wrapper pre,
+.highlight.copy-wrapper pre {
+  padding-right: calc(var(--space-4) + 2.25rem);
+}

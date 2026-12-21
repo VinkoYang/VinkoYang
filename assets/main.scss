@@ -43,6 +43,7 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
 @import "components/lab-news";
 @import "components/clamp";
 @import "components/embed";
+@import "components/code";
 
 // Layouts
 @import "layouts/grid";
