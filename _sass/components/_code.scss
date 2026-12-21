@@ -1,0 +1,34 @@
+// =============================================================
+// Code blocks — Rouge GitHub theme + copy button
+// =============================================================
+// Token colors come from Rouge's built-in themes, generated into
+// _rouge-github.scss (light) and _rouge-github-dark.scss (dark, scoped to
+// [data-bs-theme="dark"]). This file only fits them into the site's
+// code-block frame and places the copy button.
+
+@import "rouge-github";
+@import "rouge-github-dark";
+
+// The theme paints div.highlight; let the <pre> inside show it and keep
+// the site's rounded border.
+.highlighter-rouge .highlight,
+figure.highlight {
+  border-radius: var(--radius-md);
+}
+
+.highlight pre {
+  background-color: transparent;
+}
+
+// Copy button on code blocks (reuses .copy-btn from _publication.scss)
+.highlighter-rouge.copy-wrapper .copy-btn,
+.highlight.copy-wrapper .copy-btn {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+// Keep the first line of code clear of the button
+.highlighter-rouge.copy-wrapper pre,
+.highlight.copy-wrapper pre {
+  padding-right: calc(var(--space-4) + 2.25rem);
+}

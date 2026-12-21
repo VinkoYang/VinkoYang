@@ -1,6 +1,6 @@
 // =============================================================
 // site.js — Dark mode, publication filter, toggles, scroll effects,
-//           copy bibtex, back-to-top, year badges
+//           copy bibtex, copy code, back-to-top, year badges
 // =============================================================
 
 (function () {
@@ -110,6 +110,51 @@
     pre.parentNode.insertBefore(wrapper, pre);
     wrapper.appendChild(pre);
     wrapper.appendChild(btn);
+  });
+
+  // ----- Copy Button on Code Blocks -----
+  // kramdown wraps fenced code as div.highlighter-rouge > div.highlight > pre;
+  // the Liquid {% highlight %} tag gives figure.highlight > pre. The outer
+  // element becomes the positioned wrapper; the button reuses .copy-btn.
+
+  document.querySelectorAll('div.highlighter-rouge, figure.highlight').forEach(function (block) {
+    var pre = block.querySelector('pre');
+    if (!pre || block.querySelector('.copy-btn')) return;
+
+    block.classList.add('copy-wrapper');
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+    btn.title = 'Copy code';
+    btn.setAttribute('aria-label', 'Copy code');
+
+    btn.addEventListener('click', function () {
+      var text = pre.textContent.replace(/\n+$/, '');
+      var done = function () {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+          btn.classList.remove('copied');
+        }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+
+    block.appendChild(btn);
   });
 
   // ----- Publication Year Badges -----

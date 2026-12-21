@@ -7,7 +7,7 @@
 - **Y（minor）**：某个页面/模块的调整或新功能，不影响整体结构。例：CV 界面调整、新增一个 section、样式改版。
 - **X（major）**：页面结构或站点架构重大调整。例：导航结构重排、数据模型迁移、换主题。
 
-**当前版本：v3.5.0**（`source` 分支，已发布，2026-12-15）。
+**当前版本：v3.5.1**（`source` 分支，已发布，2026-12-21）。
 
 ## 两份日志，别混
 
@@ -43,6 +43,10 @@ git push origin source --tags
 ## 历史版本
 
 从 fork 模板改成自己站点内容起(2026-06-11)算起，追溯自动归版。每版一段简要总结，细节改动看对应 commit。
+
+### [3.5.1] - 2026-12-21
+
+**OpenUSD 入门博文。** 新增 Teaching & Learning 文章，讲 Omniverse 与 USD 的关系、术语、四个 usd-core 例子(stage、reference、variant、sublayer)、time samples 和 UsdPhysics schema,代码在 usd-core 26.11 上实跑。封面为纯文字版，青紫边框，新底色 `D4FC79→96E6A1`。**代码块高亮与复制键。** 配色采用 Rouge 自带 GitHub 主题(`github` / `github.dark`,由 `rougify` 生成，不手改),`_code.scss` 只管导入、圆角和按钮位置；`site.js` 给所有代码块加复制键，复用 BibTeX 的 `.copy-btn`。新增 `_plugins/usda_lexer.rb`,给 Rouge 补上 USDA 词法器，```` ```usda ```` 块也有颜色。
 
 ### [3.5.0] - 2026-12-15
 
