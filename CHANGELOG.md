@@ -38,6 +38,8 @@ git push origin source --tags
 
 ## [待发布]
 
+- 新增博文 `_posts/2026-12-21-what-is-openusd-a-primer-for-omniverse.md`(Teaching & Learning):OpenUSD 入门，讲 Omniverse 与 USD 的关系、术语表、四个 `usd-core` 动手例子(Hello World、reference + over、variant set、sublayer 覆盖)、time samples 和 UsdPhysics API schema。代码在 usd-core 26.11 / Python 3.14 上实跑，输出照抄。封面 `images/blog/what-is-openusd-a-primer-for-omniverse.webp`:沿用 TTS 那页的纯文字版式，青紫边框，新底色 `D4FC79→96E6A1`,在 `blog_cover.pptx` 副本里做,PowerPoint 导出 1600×900。
+
 ---
 
 ## 历史版本
