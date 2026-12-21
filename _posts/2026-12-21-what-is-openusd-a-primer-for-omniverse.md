@@ -70,7 +70,7 @@ stage.GetRootLayer().Save()
 
 The saved `hello.usda`:
 
-```
+```usda
 #usda 1.0
 
 def Xform "hello"
@@ -117,7 +117,7 @@ scene.GetRootLayer().Save()
 
 The saved `lab_scene.usda`:
 
-```
+```usda
 #usda 1.0
 
 def Xform "Lab"
@@ -181,7 +181,7 @@ stage.GetRootLayer().Save()
 
 Switching the selection changes which children the gripper has. With `parallel` selected, its children are `['FingerLeft', 'FingerRight']`; with `suction` selected, the only child is `['SuctionCup']`. Both versions live in the same file:
 
-```
+```usda
 def Xform "Gripper" (
     variants = {
         string toolType = "parallel"
@@ -245,7 +245,7 @@ print(attr.Get())   # 2.0
 
 Person B's whole file is four lines:
 
-```
+```usda
 #usda 1.0
 
 over "Table"
@@ -292,7 +292,7 @@ UsdPhysics.MassAPI.Apply(box.GetPrim()).CreateMassAttr(2.0)
 
 The result:
 
-```
+```usda
 def PhysicsScene "PhysicsScene"
 {
 }

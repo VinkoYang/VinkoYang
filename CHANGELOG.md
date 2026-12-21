@@ -40,6 +40,7 @@ git push origin source --tags
 
 - 新增博文 `_posts/2026-12-21-what-is-openusd-a-primer-for-omniverse.md`(Teaching & Learning):OpenUSD 入门，讲 Omniverse 与 USD 的关系、术语表、四个 `usd-core` 动手例子(Hello World、reference + over、variant set、sublayer 覆盖)、time samples 和 UsdPhysics API schema。代码在 usd-core 26.11 / Python 3.14 上实跑，输出照抄。封面 `images/blog/what-is-openusd-a-primer-for-omniverse.webp`:沿用 TTS 那页的纯文字版式，青紫边框，新底色 `D4FC79→96E6A1`,在 `blog_cover.pptx` 副本里做,PowerPoint 导出 1600×900。
 - 代码块加语法高亮和复制键。Rouge 早已输出 token span(`.k` `.s2` `.nf` 等)但站点没有配色规则。配色改用 Rouge 4.7.0 自带主题，不自配：`rougify style github` 生成 `_sass/components/_rouge-github.scss`,`rougify style github.dark --scope '[data-bs-theme="dark"] .highlight'` 生成 `_rouge-github-dark.scss`(文件头写了重新生成的命令，勿手改)。`_code.scss` 只负责导入两份主题、让 `<pre>` 透明以显示主题底色、圆角和复制键位置。注：GitHub 亮色主题的注释灰 `#6e7781` 在其底色上对比度 4.27,略低于 4.5,原样保留。`site.js` 给 `div.highlighter-rouge` / `figure.highlight` 加复制键，复用 BibTeX 的 `.copy-btn`(悬停显示，触屏常显),复制时去掉末尾换行，非安全上下文退回 `execCommand`。重新 `npm run build:js` 生成 `site.min.js`。本地预览核对过：12 个代码块各有一个按钮，复制内容正确，亮/暗两套主题切换正常,Publications 页 24 个 BibTeX 按钮未重复。
+- 新增 `_plugins/usda_lexer.rb`:Rouge 4.7 没有 USD 词法器，文章里的 `.usda` 输出原先只能标 plaintext、没有颜色。插件按 Rouge 标准 token 切分 USDA(说明符/列表操作/组合弧为 `k`,类型含 `[]` 为 `kt`,`@asset@` 为 `sx`,`<path>` 为 `nl`,属性名 `na`,首字母大写的 prim 类型 `nc`),颜色仍取 GitHub 主题。OpenUSD 博文的 5 个输出块改为 ```` ```usda ````。本地预览核对过。
 
 ---
 
