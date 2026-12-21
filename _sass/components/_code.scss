@@ -1,60 +1,23 @@
 // =============================================================
-// Code blocks — Rouge syntax colors + copy button
+// Code blocks — Rouge GitHub theme + copy button
 // =============================================================
-// kramdown + Rouge already emit token spans (<span class="k">, "s2", ...);
-// this file gives them colors. Colors are CSS variables so dark mode only
-// swaps the palette. Every color is >= 4.5:1 on its code background
-// (light #f0ece4, dark #262520), checked 2026-12-21.
+// Token colors come from Rouge's built-in themes, generated into
+// _rouge-github.scss (light) and _rouge-github-dark.scss (dark, scoped to
+// [data-bs-theme="dark"]). This file only fits them into the site's
+// code-block frame and places the copy button.
 
-:root {
-  --code-comment: #6b665d;
-  --code-keyword: #8e24aa;
-  --code-string: #276b2b;
-  --code-number: #9a4a06;
-  --code-function: #1565c0;
-  --code-class: #00695c;
-  --code-builtin: #ad1457;
+@import "rouge-github";
+@import "rouge-github-dark";
+
+// The theme paints div.highlight; let the <pre> inside show it and keep
+// the site's rounded border.
+.highlighter-rouge .highlight,
+figure.highlight {
+  border-radius: var(--radius-md);
 }
 
-[data-bs-theme="dark"] {
-  --code-comment: #a29d92;
-  --code-keyword: #ce93d8;
-  --code-string: #a5d6a7;
-  --code-number: #ffb74d;
-  --code-function: #90caf9;
-  --code-class: #80cbc4;
-  --code-builtin: #f48fb1;
-}
-
-.highlight {
-  color: var(--text-primary);
-
-  // Comments
-  .c, .c1, .cm, .cs, .cd, .ch, .cpf { color: var(--code-comment); font-style: italic; }
-  .cp { color: var(--code-keyword); }
-
-  // Keywords (def, for, import, with, True, None)
-  .k, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--code-keyword); }
-  .kc, .kt { color: var(--code-number); }
-
-  // Strings
-  .s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl { color: var(--code-string); }
-
-  // Numbers and constants
-  .m, .mi, .mf, .mh, .mo, .mb, .mx, .il, .no { color: var(--code-number); }
-
-  // Names
-  .nf, .fm { color: var(--code-function); }
-  .nc, .nn { color: var(--code-class); }
-  .nb, .bp, .nd, .ne { color: var(--code-builtin); }
-  .nt, .na { color: var(--code-function); }
-  .nv, .vi, .vc, .vg { color: var(--code-class); }
-
-  .err { color: inherit; background: none; }
-  .gd { color: var(--code-builtin); }
-  .gi { color: var(--code-string); }
-  .ge { font-style: italic; }
-  .gs { font-weight: 600; }
+.highlight pre {
+  background-color: transparent;
 }
 
 // Copy button on code blocks (reuses .copy-btn from _publication.scss)
