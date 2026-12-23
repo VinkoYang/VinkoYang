@@ -4,6 +4,16 @@
       <img src="{{ site.url }}{{ site.baseurl }}/favicon.svg" width="24" height="24" class="d-inline-block align-text-top" alt="" style="border-radius: 5px;">
       {{ site.name | escape }}
     </a>
+    <div class="navbar-actions">
+      <button class="search-toggle" id="searchToggle" aria-label="Search site">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+      {% if site.dark_mode %}
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
+      </button>
+      {% endif %}
+    </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -11,24 +21,17 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
+          <a class="nav-link{% if page.url == '/' %} active{% endif %}"{% if page.url == '/' %} aria-current="page"{% endif %} href="{{ site.url }}{{ site.baseurl }}/">Home</a>
         </li>
         {% for nav in site.nav_pages %}
         <li class="nav-item">
-          <a class="nav-link{% if page.url contains nav.name %} active{% endif %}" href="{{ site.url }}{{ site.baseurl }}/{{ nav.name }}/">{{ nav.label | default: nav.name | capitalize }}</a>
+          {%- assign nav_path = '/' | append: nav.name | append: '/' -%}
+          {%- assign nav_active = false -%}
+          {%- if page.url contains nav_path -%}{%- assign nav_active = true -%}{%- endif -%}
+          <a class="nav-link{% if nav_active %} active{% endif %}"{% if page.url == nav_path %} aria-current="page"{% endif %} href="{{ site.url }}{{ site.baseurl }}/{{ nav.name }}/">{{ nav.label | default: nav.name | capitalize }}</a>
         </li>
         {% endfor %}
       </ul>
-      <div class="d-flex align-items-center" style="gap: var(--space-2);">
-        <button class="search-toggle" id="searchToggle" aria-label="Search site">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        </button>
-        {% if site.dark_mode %}
-        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
-          <i class="fa-solid fa-sun" id="themeIcon"></i>
-        </button>
-        {% endif %}
-      </div>
     </div>
   </div>
 </nav>
@@ -37,8 +40,8 @@
 <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search this site">
 <div class="search-modal">
 <div class="search-input-wrapper">
-<i class="fa-solid fa-magnifying-glass search-input-icon"></i>
-<input type="text" class="search-input" id="searchInput" placeholder="Search pages..." autocomplete="off" aria-label="Search pages">
+<i class="fa-solid fa-magnifying-glass search-input-icon" aria-hidden="true"></i>
+<input type="text" class="search-input" id="searchInput" placeholder="Search pages, projects, and posts..." autocomplete="off" aria-label="Search pages">
 <kbd class="search-kbd">ESC</kbd>
 </div>
 <div class="search-results" id="searchResults"></div>

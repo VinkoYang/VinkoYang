@@ -9,8 +9,6 @@ description: "Research projects by Wenhao Yang and the XRAI Lab at Lamar Univers
 
 <h2 class="sr-only">All research projects</h2>
 
-<input type="text" class="pub-search" id="researchSearch" placeholder="Search by title or keyword...">
-
 {% assign kw_string = "" %}
 {% for item in site.data.web.research %}
   {% if item.keywords %}
@@ -37,29 +35,26 @@ description: "Research projects by Wenhao Yang and the XRAI Lab at Lamar Univers
 {% endfor %}
 {% assign year_array = yr_string | split: "|||" | uniq | sort | reverse %}
 
-<div class="research-filter-bar" markdown="0">
-<div class="research-dropdown">
-<button class="research-dropdown-btn" id="focusDropdownBtn" aria-expanded="false"><i class="fa-solid fa-layer-group"></i> <span id="focusLabel">Focus</span> <i class="fa-solid fa-chevron-down"></i></button>
-<div class="research-dropdown-menu" id="focusDropdownMenu">
-<div class="research-dropdown-item selected" data-focus="__all__">All areas</div>
-{% for area in site.data.web.research_areas %}<div class="research-dropdown-item" data-focus="{{ area.id }}">{{ area.name }}</div>{% endfor %}
-</div>
-</div>
-<div class="research-dropdown">
-<button class="research-dropdown-btn" id="kwDropdownBtn" aria-expanded="false"><i class="fa-solid fa-tag"></i> <span id="kwLabel">Keyword</span> <i class="fa-solid fa-chevron-down"></i></button>
-<div class="research-dropdown-menu" id="kwDropdownMenu">
-<div class="research-dropdown-item selected" data-kw="__all__">All keywords</div>
-{% for kw in kw_array %}{% if kw != "" %}<div class="research-dropdown-item" data-kw="{{ kw | downcase }}">{{ kw }}</div>{% endif %}{% endfor %}
-</div>
-</div>
-<div class="research-dropdown">
-<button class="research-dropdown-btn" id="yearDropdownBtn" aria-expanded="false"><i class="fa-regular fa-calendar"></i> <span id="yearLabel">Year</span> <i class="fa-solid fa-chevron-down"></i></button>
-<div class="research-dropdown-menu" id="yearDropdownMenu">
-<div class="research-dropdown-item selected" data-year="__all__">All years</div>
-{% for yr in year_array %}{% if yr != "" %}<div class="research-dropdown-item" data-year="{{ yr }}">{{ yr }}</div>{% endif %}{% endfor %}
-</div>
-</div>
-</div>
+<form class="research-filter-bar" data-filter-form data-target="researchList" data-noun="project" markdown="0">
+<fieldset class="filter-tabs" data-tabs="focus">
+<legend class="sr-only">Research area</legend>
+<label class="filter-tab"><input type="radio" name="focus" value="" checked><span>All</span><span class="filter-tab-count"></span></label>
+{% for area in site.data.web.research_areas %}<label class="filter-tab"><input type="radio" name="focus" value="{{ area.id }}"><span>{{ area.name }}</span><span class="filter-tab-count"></span></label>
+{% endfor %}</fieldset>
+<input type="search" class="pub-search" name="q" placeholder="Search by title or keyword..." aria-label="Search by title or keyword">
+<label class="filter-select"><span class="sr-only">Keyword</span>
+<select name="keyword" data-match="keywords" data-searchable>
+<option value="">All keywords</option>
+{% for kw in kw_array %}{% if kw != "" %}<option value="{{ kw | downcase | escape }}">{{ kw }}</option>{% endif %}{% endfor %}
+</select></label>
+<label class="filter-select"><span class="sr-only">Year</span>
+<select name="year" data-match="year">
+<option value="">All years</option>
+{% for yr in year_array %}{% if yr != "" %}<option value="{{ yr }}">{{ yr }}</option>{% endif %}{% endfor %}
+</select></label>
+<button type="reset" class="filter-reset" hidden>Clear all</button>
+</form>
+<p class="filter-count" data-filter-count role="status"></p>
 
 {% assign sorted_research = site.data.web.research | sort: "end_date" | reverse %}
 <div class="research-feed" id="researchList">
@@ -72,7 +67,7 @@ description: "Research projects by Wenhao Yang and the XRAI Lab at Lamar Univers
 {% assign project_post = site.posts | where: "project_id", card_id | first %}
 {% assign focus_names = "" %}
 {% for f in item.focus %}{% assign _area = site.data.web.research_areas | where: "id", f | first %}{% if _area %}{% if focus_names != "" %}{% assign focus_names = focus_names | append: ", " %}{% endif %}{% assign focus_names = focus_names | append: _area.name %}{% endif %}{% endfor %}
-<article class="research-row" id="{{ card_id }}" data-research-searchable data-keywords="{{ kw_joined | downcase }}" data-focus="{{ focus_joined }}" data-start-year="{{ card_start_yr }}" data-end-year="{{ card_end_yr }}">
+<article class="research-row" id="{{ card_id }}" data-research-searchable data-keywords="{{ kw_joined | downcase | escape }}" data-search="{{ kw_joined | escape }}" data-focus="{{ focus_joined }}" data-start-year="{{ card_start_yr }}" data-end-year="{{ card_end_yr }}">
 <div class="research-row-cover">
 {% if item.image and item.image != "" %}
 {% include card_media.html image=item.image alt=item.title %}
@@ -115,83 +110,6 @@ description: "Research projects by Wenhao Yang and the XRAI Lab at Lamar Univers
 {% endfor %}
 </div>
 
-<script>
-(function () {
-  var searchInput = document.getElementById('researchSearch');
-  var cards = document.querySelectorAll('[data-research-searchable]');
-  var activeFocus = '__all__';
-  var activeKw = '__all__';
-  var activeYear = '__all__';
+<p class="filter-empty" data-filter-empty hidden>Nothing matches these filters. Try a different search, or clear the filters.</p>
 
-  function applyFilters() {
-    var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    cards.forEach(function (card) {
-      // Keyword chips are not shown in the row, so match data-keywords too.
-      var kwAttr = card.getAttribute('data-keywords') || '';
-      var text = card.textContent.toLowerCase() + ' ' + kwAttr;
-      var kwArr = kwAttr.split('|').map(function (k) { return k.trim(); });
-      var focusAttr = card.getAttribute('data-focus') || '';
-      var focusArr = focusAttr.split('|').map(function (f) { return f.trim(); });
-      var startYr = parseInt(card.getAttribute('data-start-year') || '0', 10);
-      var endYr = parseInt(card.getAttribute('data-end-year') || '9999', 10);
-      var selectedYr = parseInt(activeYear, 10);
-      var matchesText = !query || text.includes(query);
-      var matchesFocus = activeFocus === '__all__' || focusArr.indexOf(activeFocus) >= 0;
-      var matchesKw = activeKw === '__all__' || kwArr.indexOf(activeKw) >= 0;
-      var matchesYear = activeYear === '__all__' || (selectedYr >= startYr && selectedYr <= endYr);
-      card.style.display = (matchesText && matchesFocus && matchesKw && matchesYear) ? '' : 'none';
-    });
-  }
-
-  if (searchInput) searchInput.addEventListener('input', applyFilters);
-
-  function setupDropdown(btnId, menuId, labelId, onSelect) {
-    var btn = document.getElementById(btnId);
-    var menu = document.getElementById(menuId);
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var isOpen = menu.classList.contains('open');
-      document.querySelectorAll('.research-dropdown-menu').forEach(function (m) { m.classList.remove('open'); });
-      document.querySelectorAll('.research-dropdown-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-      if (!isOpen) {
-        menu.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    });
-    menu.querySelectorAll('.research-dropdown-item').forEach(function (item) {
-      item.addEventListener('click', function () {
-        menu.querySelectorAll('.research-dropdown-item').forEach(function (i) { i.classList.remove('selected'); });
-        item.classList.add('selected');
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        onSelect(item, btn);
-        applyFilters();
-      });
-    });
-  }
-
-  setupDropdown('focusDropdownBtn', 'focusDropdownMenu', 'focusLabel', function (item, btn) {
-    activeFocus = item.getAttribute('data-focus');
-    document.getElementById('focusLabel').textContent = activeFocus === '__all__' ? 'Focus' : item.textContent.trim();
-    activeFocus !== '__all__' ? btn.classList.add('active') : btn.classList.remove('active');
-  });
-
-  setupDropdown('kwDropdownBtn', 'kwDropdownMenu', 'kwLabel', function (item, btn) {
-    activeKw = item.getAttribute('data-kw');
-    document.getElementById('kwLabel').textContent = activeKw === '__all__' ? 'Keyword' : item.textContent.trim();
-    activeKw !== '__all__' ? btn.classList.add('active') : btn.classList.remove('active');
-  });
-
-  setupDropdown('yearDropdownBtn', 'yearDropdownMenu', 'yearLabel', function (item, btn) {
-    activeYear = item.getAttribute('data-year');
-    document.getElementById('yearLabel').textContent = activeYear === '__all__' ? 'Year' : item.textContent.trim();
-    activeYear !== '__all__' ? btn.classList.add('active') : btn.classList.remove('active');
-  });
-
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.research-dropdown-menu').forEach(function (m) { m.classList.remove('open'); });
-    document.querySelectorAll('.research-dropdown-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-  });
-})();
-</script>
+<script src="{{ "/assets/js/filters.js" | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -11,6 +11,16 @@
 #   changes:
 #     - "Short, visitor-facing description of the change."
 
+- version: "3.6.0"
+  date: 2026-12-23
+  changes:
+    - "Research now centers on people and robots, grouped into four focus areas instead of five. Every project has been reassigned."
+    - "Research and Projects have new filters: focus-area tags with project counts, searchable keyword and year menus, a Clear all button, and links that keep the current filter (for example /research/?focus=1). Focus-area tags on the home page open the matching list."
+    - "Site search now covers research projects and shows the matching text in each result. It also works from the keyboard."
+    - "The home page has a new layout: a larger introduction, a focus-area index, and Selected Research shown as one large card and three small ones."
+    - "Search and the light/dark switch stay visible on small screens. Pages display without waiting for the fade-in, and the layout fits phones as narrow as 320px."
+    - "Paper links added to five earlier projects; two 2026 conference papers (IDETC, AHFE) now link to their DOIs."
+
 - version: "3.5.1"
   date: 2026-12-21
   changes:

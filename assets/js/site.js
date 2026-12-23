@@ -43,7 +43,8 @@
     var target = document.getElementById(targetId);
     if (!target) return;
 
-    target.classList.toggle('show');
+    var isOpen = target.classList.toggle('show');
+    button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
 
   // ----- Publication Search/Filter -----
@@ -204,36 +205,6 @@
     }, { passive: true });
   }
 
-  // ----- Fade-in on Scroll -----
-
-  var fadeElements = document.querySelectorAll('.fade-in-section');
-  if (fadeElements.length > 0 && 'IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0,
-      rootMargin: '0px'
-    });
-
-    fadeElements.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-  } else {
-    fadeElements.forEach(function (el) {
-      el.classList.add('visible');
-    });
-  }
-
   // ----- Site Search -----
 
   var searchToggleBtn = document.getElementById('searchToggle');
@@ -242,8 +213,11 @@
   var searchResultsEl = document.getElementById('searchResults');
   var searchData = null;
 
+  var searchReturnFocus = null;
+
   function openSearch() {
     if (!searchOverlay) return;
+    searchReturnFocus = document.activeElement;
     searchOverlay.classList.add('open');
     setTimeout(function () { searchInputEl.focus(); }, 100);
   }
@@ -253,6 +227,7 @@
     searchOverlay.classList.remove('open');
     searchInputEl.value = '';
     searchResultsEl.innerHTML = '';
+    if (searchReturnFocus) searchReturnFocus.focus();
   }
 
   if (searchToggleBtn) {
@@ -280,6 +255,32 @@
     }
   });
 
+  // Keyboard: arrows move through the results, Tab stays inside the dialog
+  if (searchOverlay) {
+    searchOverlay.addEventListener('keydown', function (e) {
+      if (['ArrowDown', 'ArrowUp', 'Tab'].indexOf(e.key) < 0) return;
+      var stops = [searchInputEl].concat(Array.prototype.slice.call(searchResultsEl.querySelectorAll('a')));
+      var back = e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey);
+      var next = stops.indexOf(document.activeElement) + (back ? -1 : 1);
+      e.preventDefault();
+      stops[(next + stops.length) % stops.length].focus();
+    });
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+  }
+
+  // Text around the first match, with the match marked
+  function snippetFor(text, q) {
+    var at = text.toLowerCase().indexOf(q);
+    if (at < 0) return escapeHtml(text.substring(0, 150).trim()) + (text.length > 150 ? '...' : '');
+    var from = Math.max(0, at - 50);
+    return (from > 0 ? '...' : '') + escapeHtml(text.substring(from, at)) +
+      '<mark>' + escapeHtml(text.substring(at, at + q.length)) + '</mark>' +
+      escapeHtml(text.substring(at + q.length, from + 170)) + (from + 170 < text.length ? '...' : '');
+  }
+
   function loadSearchData(callback) {
     if (searchData) { callback(searchData); return; }
     fetch('/assets/search.json')
@@ -303,17 +304,20 @@
       return item.title.toLowerCase().includes(q) ||
              item.content.toLowerCase().includes(q);
     });
+    // Title matches first; sort is stable, so index order holds within each group
+    matches.sort(function (a, b) {
+      return b.title.toLowerCase().includes(q) - a.title.toLowerCase().includes(q);
+    });
 
     if (matches.length === 0) {
-      searchResultsEl.innerHTML = '<div class="search-no-results">No results for "' + query + '"</div>';
+      searchResultsEl.innerHTML = '<div class="search-no-results">No results for "' + escapeHtml(query) + '"</div>';
       return;
     }
 
     searchResultsEl.innerHTML = matches.map(function (item) {
-      var snippet = item.content.substring(0, 150).trim() + '...';
       return '<a href="' + item.url + '" class="search-result-item">' +
-        '<div class="search-result-title">' + item.title + '</div>' +
-        '<div class="search-result-snippet">' + snippet + '</div>' +
+        '<div class="search-result-title">' + escapeHtml(item.title) + '</div>' +
+        '<div class="search-result-snippet">' + snippetFor(item.content, q) + '</div>' +
         '</a>';
     }).join('');
   }

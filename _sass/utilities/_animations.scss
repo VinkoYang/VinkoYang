@@ -2,18 +2,6 @@
 // Animations — subtle, scholarly
 // =============================================================
 
-// Every layout wraps its whole page in a single .fade-in-section, so this runs
-// once on load rather than as a scroll reveal. A translateY would make the
-// entire page visibly slide on every refresh — fade opacity only.
-.fade-in-section {
-  opacity: 0;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &.visible {
-    opacity: 1;
-  }
-}
-
 // Back-to-top floating button
 .back-to-top {
   position: fixed;
@@ -54,11 +42,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in-section {
-    opacity: 1;
-    transition: none;
-  }
-
   .pub-collapse {
     transition: none;
   }
@@ -66,4 +49,22 @@
   .back-to-top {
     transition: none;
   }
+}
+
+// Short crossfade between pages, with the navbar held still. Browsers without
+// cross-document view transitions simply load the page as before.
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .navbar { view-transition-name: navbar; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 160ms; }
+}
+
+.search-toggle,
+.dark-mode-toggle,
+.back-to-top,
+.icon-link {
+  &:active { transform: scale(0.94); }
 }

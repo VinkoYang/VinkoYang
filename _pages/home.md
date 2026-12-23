@@ -10,48 +10,43 @@ description: "Wenhao Yang is an Assistant Professor of Industrial and Systems En
 
 ## About me
 
-Dr. Wenhao Yang is an Assistant Professor in the [Department of Industrial and Systems Engineering](https://www.lamar.edu/engineering/industrial/) at
-[Lamar University](https://www.lamar.edu), where he joined in Fall 2024.
-His [research]({{ site.url }}{{ site.baseurl }}/research) focuses on the integration of Augmented Reality (AR),
-Virtual Reality (VR), and Mixed Reality (MR) with robotics and industrial systems, with particular emphasis on
-human-robot interaction, immersive training environments, and resilient system design.
+I study how people operate, supervise, and work next to robots.
+{: .home-lead}
 
-He received his Ph.D. in the Department of Industrial and Systems Engineering from
-[Rochester Institute of Technology (RIT)](https://www.rit.edu) in 2023.
-His work spans interdisciplinary areas including advanced manufacturing, human-computer interaction (HCI), and
-user-centered system design, aiming to develop scalable and effective solutions for complex engineering challenges.
+Robots are moving from fenced cells into plants and field sites,
+where a person still has to decide what the robot should do and when to step in. In the [XRAI Lab]({{ site.url }}{{ site.baseurl }}/lab),
+we use extended reality (XR) and AI to connect the two sides: the operator sees what the robot sees, and the robot responds to
+what the person is doing. We test these systems on real arms and mobile robots. The same XR methods support our work on training,
+where we build scenarios such as a flooded building or a crime scene.
 
-Dr. Yang has extensive experience in developing and [teaching]({{ site.url }}{{ site.baseurl }}/teaching) courses
-in robotics and immersive technologies, including ST: Collaborative Robot Operations and Programming, ST: AR/VR in Manufacturing,
-Introduction to Robotics, and Robotics and Automation in Manufacturing.
-He is passionate about making complex technologies accessible and impactful through both research and education.
+I joined the [Department of Industrial and Systems Engineering](https://www.lamar.edu/engineering/industrial/) at
+[Lamar University](https://www.lamar.edu) in Fall 2024, after receiving my Ph.D. from
+[Rochester Institute of Technology (RIT)](https://www.rit.edu) in 2023. My work has appeared in
+[leading venues]({{ site.url }}{{ site.baseurl }}/publications) in robotics, AI, and manufacturing, including IROS, ICCV, NeurIPS, the Journal of Intelligent
+Manufacturing, and the ASME Journal of Computing and Information Science in Engineering. Before Lamar, I built XR systems at
+Meta Reality Labs and the OPPO US Research Center.
 
-He directs the [XRAI Lab]({{ site.url }}{{ site.baseurl }}/lab), where his [team]({{ site.url }}{{ site.baseurl }}/team/)
-explores innovative approaches at the intersection of robotics, XR technologies, and industrial applications.
-Dr. Yang welcomes motivated students to [join the lab]({{ site.url }}{{ site.baseurl }}/lab/#join-the-lab) and contribute to research in these areas.
+I have extensive experience in developing and [teaching]({{ site.url }}{{ site.baseurl }}/teaching) hands-on courses on collaborative robots, robotics,
+and AR/VR in manufacturing, and I am passionate about making complex technologies accessible and impactful.
 
-Outside the lab, he builds and ships [software]({{ site.url }}{{ site.baseurl }}/projects) — most recently
-[Wherefold](https://wherefold.com), a bilingual travel platform built on a structured database of 5,110 curated
-US attractions that he assembled and now visualizes through an interactive map.
+**Prospective students:** see [how to join the lab]({{ site.url }}{{ site.baseurl }}/lab/#join-the-lab).
 
-<div class="chip-container" markdown="0">
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">Augmented Reality</a>
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">Mixed Reality</a>
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">Human-Robot Interaction</a>
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">XR Rehabilitation</a>
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">Industrial XR</a>
-<a href="{{ site.url }}{{ site.baseurl }}/research" class="chip">Spatial Computing</a>
-</div>
+Outside the lab, I build [software]({{ site.url }}{{ site.baseurl }}/projects), most recently
+[Wherefold](https://wherefold.com), a bilingual travel guide to 5,110 US attractions.
 
-## Recent Research
+<ul class="home-areas" markdown="0">
+{% for area in site.data.web.research_areas %}{% assign area_count = 0 %}{% for r in site.data.web.research %}{% if r.focus contains area.id %}{% assign area_count = area_count | plus: 1 %}{% endif %}{% endfor %}<li><a href="{{ site.url }}{{ site.baseurl }}/research/?focus={{ area.id }}"><span>{{ area.name }}</span><span class="home-areas-count">{{ area_count }}<span class="sr-only"> projects</span></span></a></li>
+{% endfor %}</ul>
 
-{% assign sorted_research = site.data.web.research | sort: "end_date" | reverse %}
+## Selected Research
+
+{% assign selected_research = site.data.web.research | where_exp: "item", "item.home_order" | sort: "home_order" %}
 <div class="home-projects-grid" markdown="0">
-{% for item in sorted_research limit:4 %}
+{% for item in selected_research %}
 {% assign card_id = item.title | slugify %}
-<a href="{{ site.url }}{{ site.baseurl }}/research#{{ card_id }}" class="home-project-card">
+<a href="{{ site.url }}{{ site.baseurl }}/research/#{{ card_id }}" class="home-project-card">
 {% if item.image and item.image != "" %}
-{% include card_media.html image=item.image alt=item.title %}
+<span class="home-project-media">{% include card_media.html image=item.image alt="" %}</span>
 {% endif %}
 <div class="home-project-card-body">
 <h3>{{ item.title }}</h3>
@@ -60,6 +55,8 @@ US attractions that he assembled and now visualizes through an interactive map.
 </a>
 {% endfor %}
 </div>
+
+<p style="margin-top: var(--space-4);"><a href="{{ site.url }}{{ site.baseurl }}/research/">See all research &rarr;</a></p>
 
 {% if site.data.web.projects and site.data.web.projects.size > 0 %}
 ## Software I've Built

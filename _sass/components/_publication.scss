@@ -38,21 +38,13 @@
   }
 }
 
-// Year badge — accent pill floated right
+// Year — plain figure at the right edge; it repeats on every entry
 .year-badge {
-  display: inline-block;
   float: right;
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.15rem 0.625rem;
-  border-radius: var(--radius-full);
-  background-color: var(--accent-light);
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  margin-left: var(--space-3);
-  margin-top: var(--space-1);
+  margin-left: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 // Collapsible bibtex/abstract
@@ -121,7 +113,7 @@
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background-color: var(--bg-card);
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -150,7 +142,6 @@
   line-height: 1.6;
   padding: 0.25rem 0.625rem;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;  // same box height as the outlined pills
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   margin-right: var(--space-1);
@@ -170,7 +161,7 @@
 }
 
 .upcoming-badge {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
