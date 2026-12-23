@@ -37,12 +37,14 @@
   justify-content: center;
   padding-top: 15vh;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--transition-base);
+  // Hidden, not just transparent: otherwise Tab lands in the closed dialog
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
 
   &.open {
     opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
+    transition: opacity var(--transition-base), visibility 0s;
   }
 }
 
@@ -94,7 +96,7 @@
 
 .search-kbd {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
   background: var(--bg-secondary);
@@ -127,9 +129,19 @@
     border-bottom: none;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     background-color: var(--accent-light);
     color: var(--text-primary);
+  }
+
+  &:focus-visible { outline-offset: -2px; }
+
+  mark {
+    padding: 0;
+    color: inherit;
+    font-weight: 700;
+    background: none;
   }
 
   .search-result-title {

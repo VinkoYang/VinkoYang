@@ -105,6 +105,21 @@
   }
 }
 
+// Search + theme buttons: right end of the bar at every width, so on phones
+// they are one tap away instead of inside the menu
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  margin-right: var(--space-2);
+
+  @media (min-width: 992px) {
+    order: 1;
+    margin-right: 0;
+  }
+}
+
 // Mobile menu
 .navbar-toggler {
   border: 1px solid var(--border-color);
@@ -118,7 +133,8 @@
   }
 }
 
-@media (max-width: 767px) {
+// Same breakpoint as navbar-expand-lg, so tablets get the styled menu too
+@media (max-width: 991.98px) {
   .navbar-collapse {
     padding: var(--space-4) 0;
     border-top: 1px solid var(--border-color);
@@ -127,6 +143,18 @@
 
   .navbar-nav {
     gap: var(--space-1);
+  }
+
+  // Brand, search, theme and menu share one row down to 320px
+  .navbar-brand { margin-right: 0; }
+
+  .navbar-toggler {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.5rem;
+    padding: 0;
   }
 
   .nav-link {
@@ -142,10 +170,12 @@
       background-color: var(--accent-light);
     }
   }
+}
 
-  .d-flex.align-items-center {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border-color);
-    margin-top: var(--space-3);
-  }
+@media (max-width: 575.98px) {
+  .navbar { padding-left: 0; padding-right: 0; }
+}
+
+@media (max-width: 359.98px) {
+  .navbar-brand { font-size: 0.8125rem; }
 }

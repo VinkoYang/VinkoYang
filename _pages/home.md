@@ -10,7 +10,10 @@ description: "Wenhao Yang is an Assistant Professor of Industrial and Systems En
 
 ## About me
 
-I study how people operate, supervise, and work next to robots. Robots are moving from fenced cells into plants and field sites,
+I study how people operate, supervise, and work next to robots.
+{: .home-lead}
+
+Robots are moving from fenced cells into plants and field sites,
 where a person still has to decide what the robot should do and when to step in. In the [XRAI Lab]({{ site.url }}{{ site.baseurl }}/lab),
 we use extended reality (XR) and AI to connect the two sides: the operator sees what the robot sees, and the robot responds to
 what the person is doing. We test these systems on real arms and mobile robots. The same XR methods support our work on training,
@@ -31,9 +34,9 @@ and AR/VR in manufacturing, and I am passionate about making complex technologie
 Outside the lab, I build [software]({{ site.url }}{{ site.baseurl }}/projects), most recently
 [Wherefold](https://wherefold.com), a bilingual travel guide to 5,110 US attractions.
 
-<div class="chip-container" markdown="0">
-{% for area in site.data.web.research_areas %}<a href="{{ site.url }}{{ site.baseurl }}/lab/#research-focus" class="chip">{{ area.name }}</a>
-{% endfor %}</div>
+<ul class="home-areas" markdown="0">
+{% for area in site.data.web.research_areas %}{% assign area_count = 0 %}{% for r in site.data.web.research %}{% if r.focus contains area.id %}{% assign area_count = area_count | plus: 1 %}{% endif %}{% endfor %}<li><a href="{{ site.url }}{{ site.baseurl }}/research/?focus={{ area.id }}"><span>{{ area.name }}</span><span class="home-areas-count">{{ area_count }}<span class="sr-only"> projects</span></span></a></li>
+{% endfor %}</ul>
 
 ## Selected Research
 
@@ -41,9 +44,9 @@ Outside the lab, I build [software]({{ site.url }}{{ site.baseurl }}/projects), 
 <div class="home-projects-grid" markdown="0">
 {% for item in selected_research %}
 {% assign card_id = item.title | slugify %}
-<a href="{{ site.url }}{{ site.baseurl }}/research#{{ card_id }}" class="home-project-card">
+<a href="{{ site.url }}{{ site.baseurl }}/research/#{{ card_id }}" class="home-project-card">
 {% if item.image and item.image != "" %}
-{% include card_media.html image=item.image alt=item.title %}
+<span class="home-project-media">{% include card_media.html image=item.image alt="" %}</span>
 {% endif %}
 <div class="home-project-card-body">
 <h3>{{ item.title }}</h3>

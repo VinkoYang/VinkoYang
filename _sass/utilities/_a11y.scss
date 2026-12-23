@@ -35,11 +35,16 @@
   box-shadow: none;
 }
 
-// Dark mode: the filled PDF pill sits on the light #90caf9 accent, so white
-// text was ~1.7:1. Use the page ground as the text color instead.
+// Dark mode: on hover the PDF button fills with the light #90caf9 accent, where
+// white text is ~1.7:1. Use the page ground as the text color instead.
 [data-bs-theme="dark"] .btn-pill.btn-pdf {
-  color: var(--bg-primary);
   &:hover { color: var(--bg-primary); }
+}
+
+// Same light accent under other filled hover states
+[data-bs-theme="dark"] {
+  .chip:not(.chip-muted):hover,
+  .research-link:hover { color: var(--bg-primary); }
 }
 
 // Headings: avoid one-word last lines on long titles
@@ -93,6 +98,25 @@ h2[id], h3[id] { scroll-margin-top: 80px; }
 @media (hover: none) {
   .copy-btn { opacity: 1; }
 }
+.copy-btn:focus-visible { opacity: 1; }
+
+// Fingers: grow small controls to 40px or more. Mouse layouts keep their density.
+@media (pointer: coarse) {
+  .btn-pill,
+  .chip,
+  .research-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+  .icon-link { min-height: 2.75rem; }
+  .js-clamp-toggle { min-height: 2.5rem; }
+  .search-toggle,
+  .dark-mode-toggle { width: 2.5rem; height: 2.5rem; }
+}
+
+// The visitor map is a fixed 300px embed; keep it from widening narrow screens
+#mmv-container { overflow: hidden; }
 
 // ---- Phones -------------------------------------------------
 @media (max-width: 768px) {
@@ -122,7 +146,7 @@ h2[id], h3[id] { scroll-margin-top: 80px; }
       padding-top: var(--space-3);
     }
   }
-  .home-sidebar > .section-card { order: 1; margin-top: 0 !important; }
+  .home-sidebar > .section-card { order: 1; max-width: 100%; margin-top: 0 !important; }
 }
 
 @media (max-width: 575.98px) {

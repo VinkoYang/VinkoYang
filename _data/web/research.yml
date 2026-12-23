@@ -63,7 +63,7 @@
 - title: "System design of a human-centered AR HRI with cognition awareness"
   image: "research/2021_ARrobotcognition.jpg"
   focus: [1]
-  home_order: 1
+  home_order: 2
   start_date: "2019-11"
   end_date: "2021-10"
   authors:
@@ -520,7 +520,7 @@
 - title: "RADAR: Robotics Assembly by Demonstration via Augmented Reality"
   image: "research/2024_RADAR.jpg"
   focus: [1]
-  home_order: 2
+  home_order: 1
   start_date: "2023-09"
   end_date: "2024-11"
   authors:

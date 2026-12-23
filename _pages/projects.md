@@ -11,8 +11,6 @@ description: "Software and open resources built by Wenhao Yang, including the op
 
 Software and open resources I have built and maintain, from open-source research tools to side projects.
 
-<input type="text" class="pub-search" id="projectSearch" placeholder="Search by name, technology, or keyword...">
-
 {% assign stack_string = "" %}
 {% for item in site.data.web.projects %}
   {% if item.stack %}
@@ -39,22 +37,21 @@ Software and open resources I have built and maintain, from open-source research
 {% endfor %}
 {% assign year_array = yr_string | split: "|||" | uniq | sort | reverse %}
 
-<div class="research-filter-bar" markdown="0">
-<div class="research-dropdown">
-<button class="research-dropdown-btn" id="stackDropdownBtn" aria-expanded="false"><i class="fa-solid fa-code"></i> <span id="stackLabel">Tech</span> <i class="fa-solid fa-chevron-down"></i></button>
-<div class="research-dropdown-menu" id="stackDropdownMenu">
-<div class="research-dropdown-item selected" data-stack="__all__">All technologies</div>
-{% for tech in stack_array %}{% if tech != "" %}<div class="research-dropdown-item" data-stack="{{ tech | downcase }}">{{ tech }}</div>{% endif %}{% endfor %}
-</div>
-</div>
-<div class="research-dropdown">
-<button class="research-dropdown-btn" id="projectYearDropdownBtn" aria-expanded="false"><i class="fa-regular fa-calendar"></i> <span id="projectYearLabel">Year</span> <i class="fa-solid fa-chevron-down"></i></button>
-<div class="research-dropdown-menu" id="projectYearDropdownMenu">
-<div class="research-dropdown-item selected" data-year="__all__">All years</div>
-{% for yr in year_array %}{% if yr != "" %}<div class="research-dropdown-item" data-year="{{ yr }}">{{ yr }}</div>{% endif %}{% endfor %}
-</div>
-</div>
-</div>
+<form class="research-filter-bar" data-filter-form data-target="projectList" data-noun="project" markdown="0">
+<input type="search" class="pub-search" name="q" placeholder="Search by name, technology, or keyword..." aria-label="Search by name, technology, or keyword">
+<label class="filter-select"><span class="sr-only">Technology</span>
+<select name="tech" data-match="stack">
+<option value="">All technologies</option>
+{% for tech in stack_array %}{% if tech != "" %}<option value="{{ tech | downcase | escape }}">{{ tech }}</option>{% endif %}{% endfor %}
+</select></label>
+<label class="filter-select"><span class="sr-only">Year</span>
+<select name="year" data-match="year">
+<option value="">All years</option>
+{% for yr in year_array %}{% if yr != "" %}<option value="{{ yr }}">{{ yr }}</option>{% endif %}{% endfor %}
+</select></label>
+<button type="reset" class="filter-reset" hidden>Clear all</button>
+</form>
+<p class="filter-count" data-filter-count role="status"></p>
 
 {% assign sorted_projects = site.data.web.projects | sort: "end_date", "last" | reverse %}
 <div class="research-feed" id="projectList">
@@ -65,7 +62,7 @@ Software and open resources I have built and maintain, from open-source research
 {% assign card_id = item.title | slugify %}
 {% assign writeup_url = "" %}
 {% if item.links.blog and item.links.blog != "" %}{% unless item.links.blog contains "://" %}{% assign writeup_url = item.links.blog | prepend: site.baseurl | prepend: site.url %}{% endunless %}{% endif %}
-<article class="research-row" id="{{ card_id }}" data-project-searchable data-stack="{{ stack_joined | downcase }}" data-start-year="{{ card_start_yr }}" data-end-year="{{ card_end_yr }}">
+<article class="research-row" id="{{ card_id }}" data-project-searchable data-stack="{{ stack_joined | downcase | escape }}" data-search="{{ stack_joined | escape }}" data-start-year="{{ card_start_yr }}" data-end-year="{{ card_end_yr }}">
 <div class="research-row-cover">
 {% if item.image and item.image != "" %}
 <img src="{{ site.url }}{{ site.baseurl }}/images/{{ item.image }}" alt="{{ item.title }}" loading="lazy">
@@ -102,73 +99,6 @@ Software and open resources I have built and maintain, from open-source research
 {% endfor %}
 </div>
 
-<script>
-(function () {
-  var searchInput = document.getElementById('projectSearch');
-  var cards = document.querySelectorAll('[data-project-searchable]');
-  var activeStack = '__all__';
-  var activeYear = '__all__';
+<p class="filter-empty" data-filter-empty hidden>Nothing matches these filters. Try a different search, or clear the filters.</p>
 
-  function applyFilters() {
-    var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    cards.forEach(function (card) {
-      // Tech chips are not shown in the row, so match data-stack too.
-      var stackAttr = card.getAttribute('data-stack') || '';
-      var text = card.textContent.toLowerCase() + ' ' + stackAttr;
-      var stackArr = stackAttr.split('|').map(function (s) { return s.trim(); });
-      var startYr = parseInt(card.getAttribute('data-start-year') || '0', 10);
-      var endYr = parseInt(card.getAttribute('data-end-year') || '9999', 10);
-      var selectedYr = parseInt(activeYear, 10);
-      var matchesText = !query || text.includes(query);
-      var matchesStack = activeStack === '__all__' || stackArr.indexOf(activeStack) >= 0;
-      var matchesYear = activeYear === '__all__' || (selectedYr >= startYr && selectedYr <= endYr);
-      card.style.display = (matchesText && matchesStack && matchesYear) ? '' : 'none';
-    });
-  }
-
-  if (searchInput) searchInput.addEventListener('input', applyFilters);
-
-  function setupDropdown(btnId, menuId, onSelect) {
-    var btn = document.getElementById(btnId);
-    var menu = document.getElementById(menuId);
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var isOpen = menu.classList.contains('open');
-      document.querySelectorAll('.research-dropdown-menu').forEach(function (m) { m.classList.remove('open'); });
-      document.querySelectorAll('.research-dropdown-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-      if (!isOpen) {
-        menu.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    });
-    menu.querySelectorAll('.research-dropdown-item').forEach(function (item) {
-      item.addEventListener('click', function () {
-        menu.querySelectorAll('.research-dropdown-item').forEach(function (i) { i.classList.remove('selected'); });
-        item.classList.add('selected');
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        onSelect(item, btn);
-        applyFilters();
-      });
-    });
-  }
-
-  setupDropdown('stackDropdownBtn', 'stackDropdownMenu', function (item, btn) {
-    activeStack = item.getAttribute('data-stack');
-    document.getElementById('stackLabel').textContent = activeStack === '__all__' ? 'Tech' : item.textContent.trim();
-    activeStack !== '__all__' ? btn.classList.add('active') : btn.classList.remove('active');
-  });
-
-  setupDropdown('projectYearDropdownBtn', 'projectYearDropdownMenu', function (item, btn) {
-    activeYear = item.getAttribute('data-year');
-    document.getElementById('projectYearLabel').textContent = activeYear === '__all__' ? 'Year' : item.textContent.trim();
-    activeYear !== '__all__' ? btn.classList.add('active') : btn.classList.remove('active');
-  });
-
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.research-dropdown-menu').forEach(function (m) { m.classList.remove('open'); });
-    document.querySelectorAll('.research-dropdown-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-  });
-})();
-</script>
+<script src="{{ "/assets/js/filters.js" | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

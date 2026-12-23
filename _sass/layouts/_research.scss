@@ -10,87 +10,286 @@
   margin-bottom: var(--space-6);
 }
 
-.research-dropdown {
-  position: relative;
+.research-filter-bar {
+  .pub-search {
+    flex: 1 1 16rem;
+    width: auto;
+    min-height: 2.75rem;
+    margin-bottom: 0;
+    border-radius: var(--radius-md);
+  }
 }
 
-.research-dropdown-btn {
+// Research areas as a tab row: every choice visible, one sliding underline
+.filter-tabs {
+  position: relative;
+  flex: 1 0 100%;
+  display: flex;
+  gap: 1.25rem;
+  min-width: 0;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  border: 0;
+  box-shadow: inset 0 -1px 0 var(--border-color);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--tab-w, 0);
+    height: 2px;
+    background: var(--accent);
+    transform: translateX(var(--tab-x, 0));
+    transition: transform 260ms var(--ease-in-out), width 260ms var(--ease-in-out);
+  }
+
+  &.is-instant::after { transition: none; }
+}
+
+.filter-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  padding: var(--space-3) 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &:hover,
+  &:has(input:checked) { color: var(--text-primary); }
+
+  // Bold only thickens the glyphs, so tabs do not shift when chosen
+  &:has(input:checked) { -webkit-text-stroke: 0.35px currentColor; }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.filter-tab-count,
+.picker-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 0;
+}
+
+// Without JS the plain <select> shows; filters.js replaces it with .picker
+.filter-select select {
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  color: var(--text-primary);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.picker { position: relative; }
+
+.picker-btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.375rem 0.875rem;
+  min-height: 2.75rem;
+  max-width: calc(100vw - 2 * var(--container-padding));
+  padding: 0 var(--space-3) 0 var(--space-4);
   font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  border-radius: var(--radius-full);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
   background-color: var(--bg-card);
-  color: var(--text-secondary);
   border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    transform 160ms var(--ease-out);
 
-  .fa-chevron-down {
-    font-size: 0.625rem;
-    transition: transform var(--transition-fast);
+  &:hover,
+  .is-open > & {
+    color: var(--text-primary);
+    border-color: var(--text-muted);
   }
 
-  &:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    background-color: var(--accent-light);
-  }
+  &:active { transform: scale(0.98); }
 
-  &.active {
-    color: var(--accent);
-    border-color: var(--accent);
-    background-color: var(--accent-light);
-  }
-
-  &[aria-expanded="true"] .fa-chevron-down {
-    transform: rotate(180deg);
-  }
-}
-
-.research-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 200px;
-  max-height: 280px;
-  overflow-y: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  padding: var(--space-2) 0;
-  z-index: 200;
-  display: none;
-
-  &.open {
-    display: block;
-  }
-}
-
-.research-dropdown-item {
-  padding: var(--space-2) var(--space-4);
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast);
-
-  &:hover {
-    background: var(--bg-secondary);
+  .picker-value {
+    display: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--text-primary);
   }
 
-  &.selected {
-    color: var(--accent);
-    font-weight: 600;
-    background: var(--accent-light);
+  .has-value > & {
+    border-color: var(--accent);
+
+    .picker-name { display: none; }
+    .picker-value { display: inline; }
   }
 }
+
+.picker-chevron {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms var(--ease-out);
+
+  .is-open & { transform: rotate(180deg); }
+}
+
+.picker-pop {
+  position: absolute;
+  z-index: 200;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  min-width: max(100%, 11rem);
+  max-width: min(20rem, calc(100vw - 2 * var(--container-padding)));
+  padding: var(--space-1);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 6px rgba(12, 10, 7, 0.06), 0 16px 40px -8px rgba(12, 10, 7, 0.22);
+  // Grows out of the button that opened it
+  transform-origin: top left;
+  transform: translateY(-4px) scale(0.97);
+  opacity: 0;
+  // Not just invisible: a closed list must not widen the page on phones
+  display: none;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+
+  .is-open > & {
+    display: block;
+    opacity: 1;
+    transform: none;
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+
+  .is-instant > & { transition: none; }
+}
+
+.picker-search {
+  width: 100%;
+  min-height: 2.5rem;
+  margin-bottom: var(--space-1);
+  padding: 0 var(--space-3);
+  font-family: var(--font-body);
+  font-size: 1rem;   // under 16px iOS zooms the page on focus
+  color: var(--text-primary);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+
+  // Focus always sits here while the list is open; the line shows it
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-bottom-color: var(--accent);
+  }
+
+  &::placeholder { color: var(--text-muted); }
+}
+
+.picker-list {
+  max-height: min(19rem, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
+
+.picker-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 0.5rem var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  border-radius: calc(var(--radius-lg) - var(--space-1));
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+
+  &.is-active {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+  }
+
+  &[aria-selected="true"] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (pointer: coarse) { padding-block: 0.7rem; }
+}
+
+.picker-none {
+  margin: 0;
+  padding: var(--space-3);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.filter-reset {
+  min-height: 2.75rem;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  font-size: 0.9375rem;
+  color: var(--accent);
+  cursor: pointer;
+
+  &:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (max-width: 575.98px) {
+  .research-filter-bar .pub-search { flex-basis: 100%; }
+}
+
+.filter-count {
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-empty {
+  padding: var(--space-12) 0;
+  text-align: center;
+  max-width: none;
+}
+
+.research-row[hidden] { display: none; }
 
 .research-meta {
   display: flex;
@@ -223,6 +422,8 @@
 
   // Projects without an image: keep the box so titles line up.
   .research-row-cover-fallback {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;

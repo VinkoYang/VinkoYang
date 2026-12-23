@@ -355,7 +355,7 @@
   .equipment-category {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--text-tertiary);
@@ -414,7 +414,7 @@
       list-style: none;
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-tertiary);
@@ -426,7 +426,7 @@
         content: "\f078";
         font-family: "Font Awesome 6 Free";
         font-weight: 900;
-        font-size: 0.65rem;
+        font-size: 0.75rem;
         transition: transform var(--transition-base);
       }
 
@@ -483,6 +483,6 @@
   }
 
   i {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 }

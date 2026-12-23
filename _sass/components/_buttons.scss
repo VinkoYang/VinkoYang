@@ -4,44 +4,35 @@
 
 .btn-pill {
   display: inline-block;
-  padding: 0.25rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  text-decoration: none;
+  vertical-align: middle;
+  margin: 0;
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
   line-height: 1.6;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast),
+    transform 160ms var(--ease-out);
 
-  // One filled action (PDF) per entry; every other link is a quiet outline.
-  // The old palette gave each link type its own color (arXiv red, slides
-  // orange, video red, project steel blue…), so a row read as six badges.
-  &.btn-pdf {
-    background-color: var(--accent);
-    color: #fff;
-    &:hover { background-color: var(--accent-hover); color: #fff; }
+  &:hover,
+  &[aria-expanded="true"] {
+    color: var(--accent);
+    background-color: var(--accent-light);
   }
 
-  &.btn-doi,
-  &.btn-arxiv,
-  &.btn-bib,
-  &.btn-abstract,
-  &.btn-website,
-  &.btn-git,
-  &.btn-paper,
-  &.btn-project,
-  &.btn-slides,
-  &.btn-video {
-    background-color: transparent;
-    color: var(--text-secondary);
-    border-color: var(--border-color);
-    &:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+  &:active { transform: scale(0.97); }
+
+  // The paper itself is the one emphasised action per entry
+  &.btn-pdf {
+    color: var(--accent-deep);
+    background-color: var(--accent-wash);
+    &:hover { color: #fff; background-color: var(--accent); }
   }
 }
 
