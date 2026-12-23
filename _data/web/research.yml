@@ -4,18 +4,20 @@
 # Required fields:
 #   title       — full project title (also used to generate the anchor ID on the Research page)
 #   image       — path relative to /images/, e.g. "research/2026_myproject.jpg"
-#   end_date    — YYYY-MM, used for sorting (use an estimated date for ongoing work)
+#   end_date    — YYYY-MM with a two-digit month ("2026-05"); sorted as text (use an estimated date for ongoing work)
 #   abstract    — one-paragraph summary
 #
 # Optional fields:
 #   start_date  — YYYY-MM
-#   focus       — list of Research Area IDs (1–5) defined in _data/research_areas.yml
-#                 A project can belong to multiple areas, e.g. focus: [2, 5]
-#                 1 = Human-Centered XR & AI
-#                 2 = Immersive Learning & Workforce Training
-#                 3 = XR-Mediated Human-Robot Collaboration
-#                 4 = Digital Twin & Intelligent Manufacturing
-#                 5 = Adaptive & Intelligent XR Systems
+#   focus       — list of Research Area IDs (1–4) defined in _data/web/research_areas.yml
+#                 A project can belong to multiple areas, e.g. focus: [1, 3]
+#                 1 = Teleoperation & Human-Robot Interfaces
+#                 2 = Intelligent Robots for Industrial Sites
+#                 3 = XR Perception & Measurement
+#                 4 = Immersive Training & Learning
+#                 [] = collaborative project outside the four areas
+#   home_order  — 1, 2, 3 ...: show the project under "Selected Research" on the
+#                 home page, in this order. Omit to keep it off the home page.
 #   keywords    — list of tags shown on the Research page and used by the Keyword filter
 #   authors     — list of {name, url} (name must match people.yml for auto-linking)
 #   mentors     — list of {name, url} (same auto-linking rules as authors)
@@ -36,7 +38,7 @@
 
 - title: "Augmented reality-based human-robot interaction system"
   image: "research/2020_ARrobotinterface.jpg"
-  focus: [3]
+  focus: [1]
   start_date: "2019-08"
   end_date: "2020-11"
   authors:
@@ -50,7 +52,7 @@
   abstract: >
     This project proposed and developed an intuitive and immersive AR-based interface for cobot (AUBO i5) programming, aiming to address the challenges in performing path planning tasks in complex environments.
   links:
-    paper: ""
+    paper: "https://doi.org/10.1115/MSEC2021-62468"
     webpage: ""
     video:
       - url: "https://youtu.be/PO4EoN_ix-Y"
@@ -60,7 +62,8 @@
 
 - title: "System design of a human-centered AR HRI with cognition awareness"
   image: "research/2021_ARrobotcognition.jpg"
-  focus: [1, 3]
+  focus: [1]
+  home_order: 1
   start_date: "2019-11"
   end_date: "2021-10"
   authors:
@@ -76,7 +79,7 @@
   abstract: >
     This work proposed a novel system, HAR2bot, for path planning tasks in complex environments. The proposed system effectively balances the communication between the operator and the robot to minimize the cognitive burden associated with the design loop, leading to improved task efficiency and accuracy.
   links:
-    paper: ""
+    paper: "https://doi.org/10.1007/s10845-023-02096-2"
     webpage: ""
     video:
       - url: "https://youtu.be/JPeubcl6sQs"
@@ -86,8 +89,8 @@
 
 - title: "Visualization error analysis for augmented reality stereo VST system"
   image: "research/2021_ARstereoVST.jpg"
-  focus: [1]
-  start_date: "2021-5"
+  focus: [3]
+  start_date: "2021-05"
   end_date: "2021-11"
   authors:
     - name: "Wenhao Yang"
@@ -97,7 +100,7 @@
   abstract: >
     In this research study, the sources of registration errors were identified in stereo video see-through systems and a mathematical model was established to describe the propagation of these errors in the display process.
   links:
-    paper: ""
+    paper: "https://doi.org/10.1115/MSEC2022-85440"
     webpage: ""
     video: []
     bib: ""
@@ -105,8 +108,8 @@
 
 - title: "An application of depth map completion and super-resolution in AR rendering"
   image: "research/2021_ARdepthmap.jpg"
-  focus: [1]
-  start_date: "2021-9"
+  focus: [3]
+  start_date: "2021-09"
   end_date: "2021-11"
   authors:
     - name: "Chuhua Xian"
@@ -118,7 +121,7 @@
   abstract: >
     This project presents an experiment on an AR-based human-robot interaction scenario, aimed at demonstrating the effectiveness of a proposed method for addressing occlusion problems in the rendering of virtual objects. The method involves the use of depth completion and super-resolution techniques to enhance the visual quality.
   links:
-    paper: ""
+    paper: "xian2024multi.pdf"
     webpage: ""
     video: []
     bib: ""
@@ -126,9 +129,9 @@
 
 - title: "Augmented reality assisted maintenance and repair system development"
   image: "research/2021_arrepair.jpg"
-  focus: [4]
+  focus: [3]
   start_date: "2021-12"
-  end_date: "2022-2"
+  end_date: "2022-02"
   keywords:
     - Augmented Reality
   abstract: >
@@ -143,9 +146,9 @@
 
 - title: "Augmented reality assisted smart factory management system development"
   image: "research/2021_smartfactory.jpg"
-  focus: [4]
+  focus: [3]
   start_date: "2021-12"
-  end_date: "2022-2"
+  end_date: "2022-02"
   keywords:
     - Augmented Reality
     - Smart Factory
@@ -162,9 +165,9 @@
 
 - title: "A global calibration to solve the misregistration problems in VST AR system"
   image: "research/2021_ARstereoVST.jpg"
-  focus: [4]
+  focus: [3]
   start_date: "2021-10"
-  end_date: "2023-2"
+  end_date: "2023-02"
   authors:
     - name: "Wenhao Yang"
     - name: "Yunbo Zhang"
@@ -176,16 +179,16 @@
   abstract: >
     The purpose of this study is to introduce a calibration method for the registration problem in a video see-through Augmented Reality (AR) system. This study investigates error sources and presents an efficient calibration procedure to reduce the misalignment accuracy via HMD-to-Camera transformation.
   links:
-    paper: ""
+    paper: "https://doi.org/10.1115/1.4063350"
     webpage: "https://asmedigitalcollection.asme.org/computingengineering/article/24/3/031003/1166670/A-Global-Correction-Framework-for-Camera"
     video: []
     bib: ""
 
 - title: "A Tele-robot System with Mixed-Reality Interaction"
   image: "research/2022_telerobot.jpg"
-  focus: [3]
-  start_date: "2022-6"
-  end_date: "2022-9"
+  focus: [1]
+  start_date: "2022-06"
+  end_date: "2022-09"
   keywords:
     - Augmented Reality
     - Teleoperation
@@ -202,9 +205,9 @@
 
 - title: "Real-Time Object Detection for Mixed Reality on Meta Quest 3S Using AI Building Blocks"
   image: "research/2026_AIBuildingBlocks_ObjectDetection.gif"
-  focus: [1, 5]
-  start_date: "2026-3"
-  end_date: "2026-4"
+  focus: [3]
+  start_date: "2026-03"
+  end_date: "2026-04"
   authors:
     - name: "Wenhao Yang"
   keywords:
@@ -226,7 +229,7 @@
 
 - title: "Seeing Isn't Believing: The Vertical-Horizontal Illusion Across Screens and XR Headsets"
   image: "research/2026_Vertical-HorizontalIllusion.jpg"
-  focus: [1]
+  focus: [3]
   start_date: "2026-02"
   end_date: "2026-08"
   authors:
@@ -241,7 +244,7 @@
   abstract: >
     The Vertical-Horizontal Illusion (VHI) biases perceived geometric proportions across visual displays. This study introduces the Square Recognition Test (SRT), a unified method to measure perceived squareness across devices. A within-subject study (N = 24) on PC, mobile, and AR HMDs shows a consistent bias toward slightly wider-than-tall rectangles (PSE ≈ 1.02-1.04), suggesting that the VHI magnitude is largely device-invariant for square judgments. Two AR variants were compared, and curved-canvas rendering gave higher accuracy than flat-canvas AR on the same headset, suggesting that rendering geometry may be an actionable lever for perceptual calibration in XR interface design. Presented at ASME IDETC/CIE 2026 (Houston, TX, August 2026).
   links:
-    paper: "yang2026seeing.pdf"
+    paper: "https://doi.org/10.1115/DETC2026-194261"
     webpage: ""
     video:
       - url: "https://youtu.be/njVBP0nEefs"
@@ -252,7 +255,7 @@
 
 - title: "Predictive and Safe Human-Aware Mobile Robot Navigation"
   image: "research/2026_SafeNavigation.png"
-  focus: [3]
+  focus: [2]
   start_date: "2026-05"
   end_date: "2026-12"
   authors:
@@ -278,9 +281,9 @@
 
 - title: "MOTION: Musculoskeletal Optimization and Treatment through Immersive Orthopedic Navigation"
   image: "research/2026-4_Motion.jpg"
-  focus: [5]
-  start_date: "2026-2"
-  end_date: "2026-3"
+  focus: [4]
+  start_date: "2026-02"
+  end_date: "2026-03"
   authors:
     - name: "Aiden Ma"
   mentors:
@@ -301,9 +304,10 @@
 
 - title: "Advanced Mixed Reality Training for First Responders in Hurricane Scenarios"
   image: "research/2026_mrtraining.gif"
-  focus: [2]
+  focus: [4]
+  home_order: 4
   start_date: "2024-10"
-  end_date: "2026-4"
+  end_date: "2026-04"
   authors:
     - name: "Muhammad Ilyas Mubarik"
   mentors:
@@ -329,9 +333,9 @@
 
 - title: "Development of an Interactive AR-Based Educational Application for Demonstrating Newton's Cradle Motion"
   image: "research/2026_NewtonsCradle.gif"
-  focus: [2]
-  start_date: "2026-1"
-  end_date: "2026-5"
+  focus: [4]
+  start_date: "2026-01"
+  end_date: "2026-05"
   authors:
     - name: "John Gust"
   mentors:
@@ -355,9 +359,9 @@
 
 - title: "An Immersive Virtual Reality Learning System with an LLM-Integrated Conversational Avatar for Real-Time Educational Assistance"
   image: "research/2026_llmavatar.gif"
-  focus: [2, 5]
-  start_date: "2025-9"
-  end_date: "2026-5"
+  focus: [4]
+  start_date: "2025-09"
+  end_date: "2026-05"
   authors:
     - name: "Rezwanul Ashraf Ruddro"
   mentors:
@@ -384,9 +388,9 @@
 
 - title: "AI Identification and Mapping of Invasive Aquatic Plants"
   image: "research/2026_plantIdentifier.jpg"
-  focus: [1]
-  start_date: "2025-9"
-  end_date: "2026-5"
+  focus: []
+  start_date: "2025-09"
+  end_date: "2026-05"
   authors:
     - name: "Lucas Parker"
     - name: "Adolfo Lares Leon"
@@ -415,9 +419,10 @@
 
 - title: "Exploring the Adversarial Vulnerabilities of Vision-Language-Action Models in Robotics"
   image: "research/2025_ICCV_open_vla.jpg"
-  focus: [3]
-  start_date: "2025-2"
-  end_date: "2025-7"
+  focus: [2]
+  home_order: 3
+  start_date: "2025-02"
+  end_date: "2025-07"
   authors:
     - name: "Taowen Wang"
     - name: "James Liang"
@@ -452,7 +457,7 @@
 
 - title: "Path Planning Using Industrial Robotics for Automation of Route-Based Vibration Data Collection"
   image: "research/2026_RouteVibrationRobot.png"
-  focus: [3, 4]
+  focus: [2]
   start_date: "2025-08"
   end_date: "2026-08"
   authors:
@@ -487,7 +492,7 @@
 
 - title: "Spatially Registered Beam Analysis in Mixed Reality: A Standalone Headset Tool and a Laboratory Gantry Crane Case Study"
   image: "research/2026_ARBeamGantry.jpg"
-  focus: [2, 4]
+  focus: [3]
   start_date: "2026-10"
   end_date: "2026-11"
   authors:
@@ -514,7 +519,8 @@
 
 - title: "RADAR: Robotics Assembly by Demonstration via Augmented Reality"
   image: "research/2024_RADAR.jpg"
-  focus: [3, 4]
+  focus: [1]
+  home_order: 2
   start_date: "2023-09"
   end_date: "2024-11"
   authors:
@@ -537,7 +543,7 @@
 
 - title: "Kyozo Link: Local Language Model Robot Control Improved by a Coding Agent"
   image: "research/2026_KyozoLink.jpg"
-  focus: [3, 5]
+  focus: [2]
   start_date: "2026-09"
   end_date: "2027-05"   # 估计,进行中
   authors:
@@ -563,7 +569,7 @@
 
 - title: "DRIFT: Drought Refugia Identification for Freshwater Mussels in Texas"
   image: "research/2026_DRIFT.jpg"
-  focus: [1]
+  focus: []
   start_date: "2026-08"
   end_date: "2027-05"   # 估计,进行中
   authors:
@@ -585,7 +591,7 @@
 
 - title: "Scripted Virtual Reality Scenes to Support Student Learning and Retention"
   image: "research/2026_RetentionVR.jpg"
-  focus: [2]
+  focus: [4]
   start_date: "2025-09"
   end_date: "2027-05"   # 估计,进行中
   authors:
@@ -608,7 +614,7 @@
 
 - title: "Spoken Feedback from Small Local Language Models in a Virtual Robotics Laboratory"
   image: "research/2026_LocalLMFeedback.jpg"
-  focus: [2, 5]
+  focus: [4]
   start_date: "2026-09"
   end_date: "2027-05"   # 估计,进行中
   authors:
@@ -632,7 +638,7 @@
 
 - title: "Voice-Driven AI Tutors in a Virtual Robotics Workshop"
   image: "research/2026_VoiceTutorWorkshop.jpg"
-  focus: [2, 5]
+  focus: [4]
   start_date: "2026-09"
   end_date: "2026-12"
   authors:
@@ -656,7 +662,7 @@
 
 - title: "Crime Scene MR: Mixed-Reality Training for Crime Scene Documentation"
   image: "research/2026_CrimeSceneMR.jpg"
-  focus: [2]
+  focus: [4]
   start_date: "2026-11"
   end_date: "2027-05"   # 估计,进行中
   authors:

@@ -2,91 +2,73 @@
 # projects.slug must match the Jekyll slugify output of the project title in research.yml
 
 - id: 1
-  name: "Human-Centered XR & AI"
-  image: "lab/class-1_HumanCenteredXRAI.jpg"
-  description: "Studying how people perceive and interact within XR environments to design intuitive, cognitively-aware, AI-enhanced interfaces."
+  name: "Teleoperation & Human-Robot Interfaces"
+  image: "lab/class-3_HCR.jpg"
+  description: "We develop XR interfaces that people use to program and teach robots, and we are studying how the input device and the camera view affect a person who drives a robot from a distance."
   projects:
     - title: "Human-Centered AR HRI with Cognition Awareness"
       slug: "system-design-of-a-human-centered-ar-hri-with-cognition-awareness"
-    - title: "Vertical-Horizontal Illusion Across Screens and XR Headsets"
-      slug: "seeing-isn-t-believing-the-vertical-horizontal-illusion-across-screens-and-xr-headsets"
-    - title: "Real-Time Object Detection for MR on Meta Quest 3S"
-      slug: "real-time-object-detection-for-mixed-reality-on-meta-quest-3s-using-ai-building-blocks"
-  funding: "NSF Human-Centered Computing (HCC), NIH"
-  domains:
-    - Human Factors
-    - Spatial Perception
-    - Healthcare
-    - Cognitive Systems
-
-- id: 2
-  name: "Immersive Learning & Workforce Training"
-  image: "lab/class-2_edu.jpg"
-  description: "Designing and evaluating XR-based systems that accelerate skill acquisition, knowledge transfer, and workforce readiness across education and professional domains."
-  projects:
-    - title: "VR Learning System with LLM-Powered Conversational Avatar"
-      slug: "an-immersive-virtual-reality-learning-system-with-an-llm-integrated-conversational-avatar-for-real-time-educational-assistance"
-    - title: "MR Training for First Responders in Hurricane Scenarios"
-      slug: "advanced-mixed-reality-training-for-first-responders-in-hurricane-scenarios"
-    - title: "AR Educational App for Newton's Cradle Physics"
-      slug: "development-of-an-interactive-ar-based-educational-application-for-demonstrating-newton-s-cradle-motion"
-  funding: "NSF IUSE, DHS / FEMA, Department of Education"
-  domains:
-    - Higher Education
-    - K–12
-    - Emergency Response
-    - Technical Training
-
-- id: 3
-  name: "XR-Mediated Human-Robot Collaboration"
-  image: "lab/class-3_HCR.jpg"
-  description: "Developing XR interfaces that enable natural, safe, and efficient communication between humans and robotic systems in complex real-world environments."
-  projects:
-    - title: "AR-Based Human-Robot Interaction System"
-      slug: "augmented-reality-based-human-robot-interaction-system"
+    - title: "RADAR: Robotics Assembly by Demonstration via AR"
+      slug: "radar-robotics-assembly-by-demonstration-via-augmented-reality"
     - title: "Tele-Robot System with Mixed-Reality Interaction"
       slug: "a-tele-robot-system-with-mixed-reality-interaction"
-    - title: "Human-Centered AR HRI with Cognition Awareness"
-      slug: "system-design-of-a-human-centered-ar-hri-with-cognition-awareness"
-  funding: "NSF NRI, DOD, DOE"
+    - title: "AR-Based Human-Robot Interaction System"
+      slug: "augmented-reality-based-human-robot-interaction-system"
   domains:
-    - Industrial Robotics
     - Teleoperation
-    - Collaborative Manufacturing
-    - Remote Operations
+    - Robot Programming
+    - Mobile Manipulation
 
-- id: 4
-  name: "Digital Twin & Intelligent Manufacturing"
+- id: 2
+  name: "Intelligent Robots for Industrial Sites"
   image: "lab/class-4_DT_SM.jpg"
-  description: "Integrating digital twin and AR technologies to build data-driven manufacturing environments with intelligent visualization, monitoring, and maintenance workflows."
+  description: "We develop robots that carry out inspection and handling tasks around people, and we study how reliable they are when a learned model or a language model is part of the control loop."
   projects:
-    - title: "AR-Assisted Maintenance and Repair System"
-      slug: "augmented-reality-assisted-maintenance-and-repair-system-development"
-    - title: "AR Smart Factory Management System"
-      slug: "augmented-reality-assisted-smart-factory-management-system-development"
+    - title: "Adversarial Vulnerabilities of Vision-Language-Action Models"
+      slug: "exploring-the-adversarial-vulnerabilities-of-vision-language-action-models-in-robotics"
+    - title: "Route-Based Vibration Data Collection"
+      slug: "path-planning-using-industrial-robotics-for-automation-of-route-based-vibration-data-collection"
+    - title: "Human-Aware Mobile Robot Navigation"
+      slug: "predictive-and-safe-human-aware-mobile-robot-navigation"
+    - title: "Kyozo Link: Local Language Model Robot Control"
+      slug: "kyozo-link-local-language-model-robot-control-improved-by-a-coding-agent"
+  domains:
+    - Industrial Inspection
+    - Safe Autonomy
+    - Vision-Language-Action Models
+
+- id: 3
+  name: "XR Perception & Measurement"
+  image: "lab/class-1_HumanCenteredXRAI.jpg"
+  description: "An overlay is useful only if it appears in the right place and is read correctly. We model registration errors in head-mounted displays and measure how people judge size and shape in XR."
+  projects:
     - title: "Global Calibration for VST AR Misregistration"
       slug: "a-global-calibration-to-solve-the-misregistration-problems-in-vst-ar-system"
-  funding: "NSF, DOE, Industry Partnerships"
+    - title: "Vertical-Horizontal Illusion Across Screens and XR Headsets"
+      slug: "seeing-isn-t-believing-the-vertical-horizontal-illusion-across-screens-and-xr-headsets"
+    - title: "Visualization Error Analysis for Stereo VST AR"
+      slug: "visualization-error-analysis-for-augmented-reality-stereo-vst-system"
+    - title: "Spatially Registered Beam Analysis in MR"
+      slug: "spatially-registered-beam-analysis-in-mixed-reality-a-standalone-headset-tool-and-a-laboratory-gantry-crane-case-study"
   domains:
-    - Predictive Maintenance
-    - Smart Factory
-    - Industrial IoT
-    - Quality Control
+    - Registration
+    - Spatial Perception
+    - Structural Analysis
 
-- id: 5
-  name: "Adaptive & Intelligent XR Systems"
-  image: "lab/class-5_AdaptiveIntelligentXR.jpg"
-  description: "Building AI-driven XR pipelines that sense user context, adapt in real time, and deliver personalized interaction across rehabilitation, training, and industrial settings."
+- id: 4
+  name: "Immersive Training & Learning"
+  image: "lab/class-2_edu.jpg"
+  description: "We build XR training for first responders and students, including scenarios that are difficult or dangerous to stage in person, and we study how trainees perform in them."
   projects:
-    - title: "MOTION: AI-Driven Motion Capture for AR Rehabilitation"
-      slug: "motion-ai-driven-biomechanical-motion-capture-for-augmented-reality-rehabilitation"
-    - title: "VR Learning System with LLM-Powered Conversational Avatar"
+    - title: "MR Training for First Responders in Hurricane Scenarios"
+      slug: "advanced-mixed-reality-training-for-first-responders-in-hurricane-scenarios"
+    - title: "Crime Scene MR"
+      slug: "crime-scene-mr-mixed-reality-training-for-crime-scene-documentation"
+    - title: "VR Learning System with LLM-Integrated Avatar"
       slug: "an-immersive-virtual-reality-learning-system-with-an-llm-integrated-conversational-avatar-for-real-time-educational-assistance"
-    - title: "Real-Time Object Detection for MR on Meta Quest 3S"
-      slug: "real-time-object-detection-for-mixed-reality-on-meta-quest-3s-using-ai-building-blocks"
-  funding: "NIH, NSF, Industry R&D"
+    - title: "MOTION: Motion Capture for AR Rehabilitation"
+      slug: "motion-musculoskeletal-optimization-and-treatment-through-immersive-orthopedic-navigation"
   domains:
+    - Emergency Response
+    - Higher Education
     - Rehabilitation
-    - Personalized Training
-    - AI-Assisted Interaction
-    - Spatial Computing
